@@ -332,18 +332,23 @@ class SimpleFace(BaseSimpleFace, SimpleCell):
 #    Calculate area
 # ------------------------------------------------------------------------
     def __calcArea(self):
-        o = self.__coordinates[0]
-        areas = []
-        totalArea = 0
+        o = self.coordinates[0]
+        vecs = []
+        totalVec = np.zeros(3)
         for x, y in zip(self.coordinates[1:-1], self.coordinates[2:]):
-            area = 1/2*np.linalg.norm(np.cross(x-o, y-o))
-            totalArea += area
-            areas.append(area)
-
+            vec = 1/2*np.cross(x-o, y-o)
+            totalVec += vec
+            vecs.append(vec)
+        totalArea = np.linalg.norm(totalVec)        # norm outside the loop
+        normal = totalVec/totalArea
+        areas = [vec @ normal for vec in vecs]      # signed sub-areas
         self.__area = [areas, totalArea]
         if totalArea < self.tolerance:
-            _log.error('{}: area is close to zero or negative: {}'
-                              .format(self.info_text, totalArea))
+            _log.error(
+                "%s: area is close to zero or negative: %s",
+                self.info_text,
+                totalArea,
+            )
         _log.debug('Calculated area')
 
 # ------------------------------------------------------------------------
