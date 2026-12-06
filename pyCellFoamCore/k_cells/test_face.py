@@ -103,7 +103,8 @@ if __name__ == "__main__":
 
     edges = [e0, e1, e2, e3, e4, e5, e6, e7, e8, e9]
 
-    f0 = Face([e0, e1, e2, e3, e4])
+    # f0 = Face([e0, e1, e2, e3, e4])
+    f0 = Face([e1, e2, e3, e4, e0])
     f1 = Face([e5, e6, e7, e8, e9])
 
     faces = [f0, f1]
@@ -116,7 +117,7 @@ if __name__ == "__main__":
     # --------------------------------------------------------------------
 
     # Choose plotting method. Possible choices: pyplot, VTK, TikZ, plotly, None
-    PLOTTING_METHOD = "None"
+    PLOTTING_METHOD = "plotly"
 
     match PLOTTING_METHOD:
         case "pyplot":
