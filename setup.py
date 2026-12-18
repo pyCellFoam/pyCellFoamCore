@@ -9,6 +9,7 @@ on open cell foams.
 """
 
 from setuptools import setup, find_packages
+from pyCellFoamCore import __version__
 import os
 
 
@@ -24,7 +25,7 @@ def read_readme():
 # Package metadata
 setup(
     name='pyCellFoamCore',
-    version='0.1.0',
+    version=__version__,
     author='TUM Chair of Automatic Control & LAGEPP',
     author_email='',
     description=(

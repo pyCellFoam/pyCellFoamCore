@@ -1,3 +1,3 @@
 # -*- coding: utf-8 -*-
 
-from pyCellFoamCore.tools.logging_formatter import set_logging_format
+__version__ = '1.0.0'
