@@ -111,7 +111,7 @@ class IMorphInterfacePlateauGraph(IMorphInterface):
 #    Set Up
 #-------------------------------------------------------------------------
 
-    def setUp(self):
+    def set_up(self):
         '''
 
         '''

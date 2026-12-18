@@ -387,7 +387,7 @@ class Complex3D(Complex):
 
     '''
 
-    def __getInnerNodes(self): return self.pickCategory(self.__innerNodes1,self.__innerNodes2)
+    def __getInnerNodes(self): return self.pick_category(self.__innerNodes1,self.__innerNodes2)
     innerNodes = property(__getInnerNodes)
     r'''
     Inner nodes :math:`\Npi` according to the currently selected categorization
@@ -410,7 +410,7 @@ class Complex3D(Complex):
 
     '''
 
-    def __getBorderNodes(self): return self.pickCategory(self.__borderNodes1,self.__borderNodes2)
+    def __getBorderNodes(self): return self.pick_category(self.__borderNodes1,self.__borderNodes2)
     borderNodes = property(__getBorderNodes)
     r'''
     Border nodes :math:`\Npb` according to the currently selected categorization
@@ -434,7 +434,7 @@ class Complex3D(Complex):
 
     '''
 
-    def __getAdditionalBorderNodes(self): return self.pickCategory(self.__additionalBorderNodes1,self.__additionalBorderNodes2)
+    def __getAdditionalBorderNodes(self): return self.pick_category(self.__additionalBorderNodes1,self.__additionalBorderNodes2)
     additionalBorderNodes = property(__getAdditionalBorderNodes)
     r'''
     Additional border nodes :math:`\NpB` according to the currently selected
@@ -485,7 +485,7 @@ class Complex3D(Complex):
 
     '''
 
-    def __getInnerEdges(self): return self.pickCategory(self.__innerEdges1,self.__innerEdges2)
+    def __getInnerEdges(self): return self.pick_category(self.__innerEdges1,self.__innerEdges2)
     innerEdges = property(__getInnerEdges)
     r'''
     Inner edges :math:`\Epi` according to the currently selected categorization
@@ -507,7 +507,7 @@ class Complex3D(Complex):
 
     '''
 
-    def __getBorderEdges(self): return self.pickCategory(self.__borderEdges1,self.__borderEdges2)
+    def __getBorderEdges(self): return self.pick_category(self.__borderEdges1,self.__borderEdges2)
     borderEdges = property(__getBorderEdges)
     r'''
     Border edges :math:`\Epb` according to the currently selected categorization
@@ -529,7 +529,7 @@ class Complex3D(Complex):
 
     '''
 
-    def __getAdditionalBorderEdges(self): return self.pickCategory(self.__additionalBorderEdges1,self.__additionalBorderEdges2)
+    def __getAdditionalBorderEdges(self): return self.pick_category(self.__additionalBorderEdges1,self.__additionalBorderEdges2)
     additionalBorderEdges = property(__getAdditionalBorderEdges)
     r'''
     Additional border edges :math:`\EpB` according to the currently selected
@@ -575,7 +575,7 @@ class Complex3D(Complex):
 
     '''
 
-    def __getInnerFaces(self): return self.pickCategory(self.__innerFaces1,self.__innerFaces2)
+    def __getInnerFaces(self): return self.pick_category(self.__innerFaces1,self.__innerFaces2)
     innerFaces = property(__getInnerFaces)
     r'''
     Inner faces :math:`\Fpi` according to the currently selected categorization
@@ -597,7 +597,7 @@ class Complex3D(Complex):
 
     '''
 
-    def __getBorderFaces(self): return self.pickCategory(self.__borderFaces1,self.__borderFaces2)
+    def __getBorderFaces(self): return self.pick_category(self.__borderFaces1,self.__borderFaces2)
     borderFaces = property(__getBorderFaces)
     r'''
     Border faces :math:`\Fpb` according to the currently selected categorization
@@ -619,7 +619,7 @@ class Complex3D(Complex):
 
     '''
 
-    def __getAdditionalBorderFaces(self): return self.pickCategory(self.__additionalBorderFaces1,self.__additionalBorderFaces2)
+    def __getAdditionalBorderFaces(self): return self.pick_category(self.__additionalBorderFaces1,self.__additionalBorderFaces2)
     additionalBorderFaces = property(__getAdditionalBorderFaces)
     r'''
     Additional border faces :math:`\FpB` according to the currently selected
@@ -678,13 +678,13 @@ class Complex3D(Complex):
 
 
 
-    def __getInnerVolumes(self): return self.pickCategory(self.__innerVolumes1,self.__innerVolumes2)
+    def __getInnerVolumes(self): return self.pick_category(self.__innerVolumes1,self.__innerVolumes2)
     innerVolumes = property(__getInnerVolumes)
     '''
 
     '''
 
-    def __getBorderVolumes(self): return self.pickCategory(self.__borderVolumes1,self.__borderVolumes2)
+    def __getBorderVolumes(self): return self.pick_category(self.__borderVolumes1,self.__borderVolumes2)
     borderVolumes = property(__getBorderVolumes)
     '''
 
@@ -700,7 +700,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix1ii(self):
         if self.__changedIncidenceMatrix1ii:
-            self.__incidenceMatrix1ii = self.calcIncidence1(self.innerNodes,self.innerEdges)
+            self.__incidenceMatrix1ii = self.calc_incidence_1(self.innerNodes,self.innerEdges)
             self.__changedIncidenceMatrix1ii = False
         return self.__incidenceMatrix1ii
     incidenceMatrix1ii = property(__getIncidenceMatrix1ii)
@@ -712,7 +712,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix1ib(self):
         if self.__changedIncidenceMatrix1ib:
-            self.__incidenceMatrix1ib = self.calcIncidence1(self.innerNodes,self.borderEdges)
+            self.__incidenceMatrix1ib = self.calc_incidence_1(self.innerNodes,self.borderEdges)
             self.__changedIncidenceMatrix1ib = False
         return self.__incidenceMatrix1ib
     incidenceMatrix1ib = property(__getIncidenceMatrix1ib)
@@ -723,7 +723,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix1iB(self):
         if self.__changedIncidenceMatrix1iB:
-            self.__incidenceMatrix1iB = self.calcIncidence1(self.innerNodes,self.additionalBorderEdges)
+            self.__incidenceMatrix1iB = self.calc_incidence_1(self.innerNodes,self.additionalBorderEdges)
             self.__changedIncidenceMatrix1iB = False
         return self.__incidenceMatrix1iB
     incidenceMatrix1iB = property(__getIncidenceMatrix1iB)
@@ -734,7 +734,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix1bi(self):
         if self.__changedIncidenceMatrix1bi:
-            self.__incidenceMatrix1bi = self.calcIncidence1(self.borderNodes,self.innerEdges)
+            self.__incidenceMatrix1bi = self.calc_incidence_1(self.borderNodes,self.innerEdges)
             self.__changedIncidenceMatrix1bi = False
         return self.__incidenceMatrix1bi
     incidenceMatrix1bi = property(__getIncidenceMatrix1bi)
@@ -746,7 +746,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix1bb(self):
         if self.__changedIncidenceMatrix1bb:
-            self.__incidenceMatrix1bb = self.calcIncidence1(self.borderNodes,self.borderEdges)
+            self.__incidenceMatrix1bb = self.calc_incidence_1(self.borderNodes,self.borderEdges)
             self.__changedIncidenceMatrix1bb = False
         return self.__incidenceMatrix1bb
     incidenceMatrix1bb = property(__getIncidenceMatrix1bb)
@@ -758,7 +758,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix1bB(self):
         if self.__changedIncidenceMatrix1bB:
-            self.__incidenceMatrix1bB = self.calcIncidence1(self.borderNodes,self.additionalBorderEdges)
+            self.__incidenceMatrix1bB = self.calc_incidence_1(self.borderNodes,self.additionalBorderEdges)
             self.__changedIncidenceMatrix1bB = False
         return self.__incidenceMatrix1bB
     incidenceMatrix1bB = property(__getIncidenceMatrix1bB)
@@ -770,7 +770,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix1Bi(self):
         if self.__changedIncidenceMatrix1Bi:
-            self.__incidenceMatrix1Bi = self.calcIncidence1(self.additionalBorderNodes,self.innerEdges)
+            self.__incidenceMatrix1Bi = self.calc_incidence_1(self.additionalBorderNodes,self.innerEdges)
             self.__changedIncidenceMatrix1Bi = False
         return self.__incidenceMatrix1Bi
     incidenceMatrix1Bi = property(__getIncidenceMatrix1Bi)
@@ -782,7 +782,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix1Bb(self):
         if self.__changedIncidenceMatrix1Bb:
-            self.__incidenceMatrix1Bb = self.calcIncidence1(self.additionalBorderNodes,self.borderEdges)
+            self.__incidenceMatrix1Bb = self.calc_incidence_1(self.additionalBorderNodes,self.borderEdges)
             self.__changedIncidenceMatrix1Bb = False
         return self.__incidenceMatrix1Bb
     incidenceMatrix1Bb = property(__getIncidenceMatrix1Bb)
@@ -794,7 +794,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix1BB(self):
         if self.__changedIncidenceMatrix1BB:
-            self.__incidenceMatrix1BB = self.calcIncidence1(self.additionalBorderNodes,self.additionalBorderEdges)
+            self.__incidenceMatrix1BB = self.calc_incidence_1(self.additionalBorderNodes,self.additionalBorderEdges)
             self.__changedIncidenceMatrix1BB = False
         return self.__incidenceMatrix1BB
     incidenceMatrix1BB = property(__getIncidenceMatrix1BB)
@@ -868,7 +868,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix2ii(self):
         if self.__changedIncidenceMatrix2ii:
-            self.__incidenceMatrix2ii = self.calcIncidence2(self.innerEdges,self.innerFaces)
+            self.__incidenceMatrix2ii = self.calc_incidence_2(self.innerEdges,self.innerFaces)
             self.__changedIncidenceMatrix2ii = False
         return self.__incidenceMatrix2ii
     incidenceMatrix2ii = property(__getIncidenceMatrix2ii)
@@ -880,7 +880,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix2ib(self):
         if self.__changedIncidenceMatrix2ib:
-            self.__incidenceMatrix2ib = self.calcIncidence2(self.innerEdges,self.borderFaces)
+            self.__incidenceMatrix2ib = self.calc_incidence_2(self.innerEdges,self.borderFaces)
             self.__changedIncidenceMatrix2ib = False
         return self.__incidenceMatrix2ib
     incidenceMatrix2ib = property(__getIncidenceMatrix2ib)
@@ -891,7 +891,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix2iB(self):
         if self.__changedIncidenceMatrix2iB:
-            self.__incidenceMatrix2iB = self.calcIncidence2(self.innerEdges,self.additionalBorderFaces)
+            self.__incidenceMatrix2iB = self.calc_incidence_2(self.innerEdges,self.additionalBorderFaces)
             self.__changedIncidenceMatrix2iB = False
         return self.__incidenceMatrix2iB
     incidenceMatrix2iB = property(__getIncidenceMatrix2iB)
@@ -902,7 +902,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix2bi(self):
         if self.__changedIncidenceMatrix2bi:
-            self.__incidenceMatrix2bi = self.calcIncidence2(self.borderEdges,self.innerFaces)
+            self.__incidenceMatrix2bi = self.calc_incidence_2(self.borderEdges,self.innerFaces)
             self.__changedIncidenceMatrix2bi = False
         return self.__incidenceMatrix2bi
     incidenceMatrix2bi = property(__getIncidenceMatrix2bi)
@@ -914,7 +914,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix2bb(self):
         if self.__changedIncidenceMatrix2bb:
-            self.__incidenceMatrix2bb = self.calcIncidence2(self.borderEdges,self.borderFaces)
+            self.__incidenceMatrix2bb = self.calc_incidence_2(self.borderEdges,self.borderFaces)
             self.__changedIncidenceMatrix2bb = False
         return self.__incidenceMatrix2bb
     incidenceMatrix2bb = property(__getIncidenceMatrix2bb)
@@ -926,7 +926,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix2bB(self):
         if self.__changedIncidenceMatrix2bB:
-            self.__incidenceMatrix2bB = self.calcIncidence2(self.borderEdges,self.additionalBorderFaces)
+            self.__incidenceMatrix2bB = self.calc_incidence_2(self.borderEdges,self.additionalBorderFaces)
             self.__changedIncidenceMatrix2bB = False
         return self.__incidenceMatrix2bB
     incidenceMatrix2bB = property(__getIncidenceMatrix2bB)
@@ -938,7 +938,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix2Bi(self):
         if self.__changedIncidenceMatrix2Bi:
-            self.__incidenceMatrix2Bi = self.calcIncidence2(self.additionalBorderEdges,self.innerFaces)
+            self.__incidenceMatrix2Bi = self.calc_incidence_2(self.additionalBorderEdges,self.innerFaces)
             self.__changedIncidenceMatrix2Bi = False
         return self.__incidenceMatrix2Bi
     incidenceMatrix2Bi = property(__getIncidenceMatrix2Bi)
@@ -950,7 +950,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix2Bb(self):
         if self.__changedIncidenceMatrix2Bb:
-            self.__incidenceMatrix2Bb = self.calcIncidence2(self.additionalBorderEdges,self.borderFaces)
+            self.__incidenceMatrix2Bb = self.calc_incidence_2(self.additionalBorderEdges,self.borderFaces)
             self.__changedIncidenceMatrix2Bb = False
         return self.__incidenceMatrix2Bb
     incidenceMatrix2Bb = property(__getIncidenceMatrix2Bb)
@@ -962,7 +962,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix2BB(self):
         if self.__changedIncidenceMatrix2BB:
-            self.__incidenceMatrix2BB = self.calcIncidence2(self.additionalBorderEdges,self.additionalBorderFaces)
+            self.__incidenceMatrix2BB = self.calc_incidence_2(self.additionalBorderEdges,self.additionalBorderFaces)
             self.__changedIncidenceMatrix2BB = False
         return self.__incidenceMatrix2BB
     incidenceMatrix2BB = property(__getIncidenceMatrix2BB)
@@ -1035,7 +1035,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix3ii(self):
         if self.__changedIncidenceMatrix3ii:
-            self.__incidenceMatrix3ii = self.calcIncidence3(self.innerFaces,self.innerVolumes)
+            self.__incidenceMatrix3ii = self.calc_incidence_3(self.innerFaces,self.innerVolumes)
             self.__changedIncidenceMatrix3ii = False
         return self.__incidenceMatrix3ii
     incidenceMatrix3ii = property(__getIncidenceMatrix3ii)
@@ -1046,7 +1046,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix3ib(self):
         if self.__changedIncidenceMatrix3ib:
-            self.__incidenceMatrix3ib = self.calcIncidence3(self.innerFaces,self.borderVolumes)
+            self.__incidenceMatrix3ib = self.calc_incidence_3(self.innerFaces,self.borderVolumes)
             self.__changedIncidenceMatrix3ib = False
         return self.__incidenceMatrix3ib
     incidenceMatrix3ib = property(__getIncidenceMatrix3ib)
@@ -1058,7 +1058,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix3bi(self):
         if self.__changedIncidenceMatrix3bi:
-            self.__incidenceMatrix3bi = self.calcIncidence3(self.borderFaces,self.innerVolumes)
+            self.__incidenceMatrix3bi = self.calc_incidence_3(self.borderFaces,self.innerVolumes)
             self.__changedIncidenceMatrix3bi = False
         return self.__incidenceMatrix3bi
     incidenceMatrix3bi = property(__getIncidenceMatrix3bi)
@@ -1069,7 +1069,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix3bb(self):
         if self.__changedIncidenceMatrix3bb:
-            self.__incidenceMatrix3bb = self.calcIncidence3(self.borderFaces,self.borderVolumes)
+            self.__incidenceMatrix3bb = self.calc_incidence_3(self.borderFaces,self.borderVolumes)
             self.__changedIncidenceMatrix3bb = False
         return self.__incidenceMatrix3bb
     incidenceMatrix3bb = property(__getIncidenceMatrix3bb)
@@ -1083,7 +1083,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix3Bi(self):#
         if self.__changedIncidenceMatrix3Bi:
-            self.__incidenceMatrix3Bi = self.calcIncidence3(self.additionalBorderFaces,self.innerVolumes)
+            self.__incidenceMatrix3Bi = self.calc_incidence_3(self.additionalBorderFaces,self.innerVolumes)
             self.__changedIncidenceMatrix3Bi = False
         return self.__incidenceMatrix3Bi
     incidenceMatrix3Bi = property(__getIncidenceMatrix3Bi)
@@ -1095,7 +1095,7 @@ class Complex3D(Complex):
 
     def __getIncidenceMatrix3Bb(self):
         if self.__changedIncidenceMatrix3Bb:
-            self.__incidenceMatrix3Bb = self.calcIncidence3(self.additionalBorderFaces,self.borderVolumes)
+            self.__incidenceMatrix3Bb = self.calc_incidence_3(self.additionalBorderFaces,self.borderVolumes)
             self.__changedIncidenceMatrix3Bb = False
         return self.__incidenceMatrix3Bb
     incidenceMatrix3Bb = property(__getIncidenceMatrix3Bb)
@@ -1180,7 +1180,7 @@ class Complex3D(Complex):
 #==============================================================================
 
 
-    def setUp(self):
+    def set_up(self):
         '''
 
         '''
@@ -1200,12 +1200,12 @@ class Complex3D(Complex):
 
         '''
         _log.info('Calculating limits')
-        self.__xMax = self.myMax([n.xCoordinate for n in self.nodes])
-        self.__yMax = self.myMax([n.yCoordinate for n in self.nodes])
-        self.__zMax = self.myMax([n.zCoordinate for n in self.nodes])
-        self.__xMin = self.myMin([n.xCoordinate for n in self.nodes])
-        self.__yMin = self.myMin([n.yCoordinate for n in self.nodes])
-        self.__zMin = self.myMin([n.zCoordinate for n in self.nodes])
+        self.__xMax = self.my_max([n.xCoordinate for n in self.nodes])
+        self.__yMax = self.my_max([n.yCoordinate for n in self.nodes])
+        self.__zMax = self.my_max([n.zCoordinate for n in self.nodes])
+        self.__xMin = self.my_min([n.xCoordinate for n in self.nodes])
+        self.__yMin = self.my_min([n.yCoordinate for n in self.nodes])
+        self.__zMin = self.my_min([n.zCoordinate for n in self.nodes])
         self.__xLim = [self.__xMin,self.__xMax]
         self.__yLim = [self.__yMin,self.__yMax]
         self.__zLim = [self.__zMin,self.__zMax]
@@ -1238,33 +1238,33 @@ class Complex3D(Complex):
         if True:
             for n in self.__nodes:
                 if n.category1 == 'inner':
-                    self.addToList(n,self.__innerNodes1)
+                    self.add_to_list(n,self.__innerNodes1)
                 elif n.category1 == 'border':
-                    self.addToList(n,self.__borderNodes1)
+                    self.add_to_list(n,self.__borderNodes1)
                 elif n.category1 == 'additionalBorder':
-                    self.addToList(n,self.__additionalBorderNodes1)
+                    self.add_to_list(n,self.__additionalBorderNodes1)
                 else:
                     _log.error('Unknown category1 {} of {}'.format(n.category1,n))
                     self.errorCells.append(n)
 
             for e in self.__edges:
                 if e.category1 == 'inner':
-                    self.addToList(e,self.__innerEdges1)
+                    self.add_to_list(e,self.__innerEdges1)
                 elif e.category1 == 'border':
-                    self.addToList(e,self.__borderEdges1)
+                    self.add_to_list(e,self.__borderEdges1)
                 elif e.category1 == 'additionalBorder':
-                    self.addToList(e,self.__additionalBorderEdges1)
+                    self.add_to_list(e,self.__additionalBorderEdges1)
                 else:
                     _log.error('Unknown category1 {} of {}'.format(e.category1,e))
 
 
             for f in self.__faces:
                 if f.category1 == 'inner':
-                    self.addToList(f,self.__innerFaces1)
+                    self.add_to_list(f,self.__innerFaces1)
                 elif f.category1 == 'border':
-                    self.addToList(f,self.__borderFaces1)
+                    self.add_to_list(f,self.__borderFaces1)
                 elif f.category1 == 'additionalBorder':
-                    self.addToList(f,self.__additionalBorderFaces1)
+                    self.add_to_list(f,self.__additionalBorderFaces1)
                 else:
                     _log.error('Unknown category1 {} of {}'.format(f.category1,f))
 
@@ -1272,9 +1272,9 @@ class Complex3D(Complex):
 
             for v in self.__volumes:
                 if v.category1 == 'inner':
-                    self.addToList(v,self.__innerVolumes1)
+                    self.add_to_list(v,self.__innerVolumes1)
                 elif v.category1 == 'border':
-                    self.addToList(v,self.__borderVolumes1)
+                    self.add_to_list(v,self.__borderVolumes1)
                 else:
                     _log.error('Unknown category1 {} of {}'.format(v.category1,v))
 
@@ -1300,42 +1300,42 @@ class Complex3D(Complex):
         if True:
             for n in self.__nodes:
                 if n.category2 == 'inner':
-                    self.addToList(n,self.__innerNodes2)
+                    self.add_to_list(n,self.__innerNodes2)
                 elif n.category2 == 'border':
-                    self.addToList(n,self.__borderNodes2)
+                    self.add_to_list(n,self.__borderNodes2)
                 elif n.category2 == 'additionalBorder':
-                    self.addToList(n,self.__additionalBorderNodes2)
+                    self.add_to_list(n,self.__additionalBorderNodes2)
                 else:
                     _log.error('Unknown category2 {} of {}'.format(n.category2,n))
 
 
             for e in self.__edges:
                 if e.category2 == 'inner':
-                    self.addToList(e,self.__innerEdges2)
+                    self.add_to_list(e,self.__innerEdges2)
                 elif e.category2 == 'border':
-                    self.addToList(e,self.__borderEdges2)
+                    self.add_to_list(e,self.__borderEdges2)
                 elif e.category2 == 'additionalBorder':
-                    self.addToList(e,self.__additionalBorderEdges2)
+                    self.add_to_list(e,self.__additionalBorderEdges2)
                 else:
                     _log.error('Unknown category2 {} of {}'.format(e.category2,e))
 
 
             for f in self.__faces:
                 if f.category2 == 'inner':
-                    self.addToList(f,self.__innerFaces2)
+                    self.add_to_list(f,self.__innerFaces2)
                 elif f.category2 == 'border':
-                    self.addToList(f,self.__borderFaces2)
+                    self.add_to_list(f,self.__borderFaces2)
                 elif f.category2 == 'additionalBorder':
-                    self.addToList(f,self.__additionalBorderFaces2)
+                    self.add_to_list(f,self.__additionalBorderFaces2)
                 else:
                     _log.error('Unknown category2 {} of {}'.format(f.category2,f))
 
 
             for v in self.__volumes:
                 if v.category2 == 'inner':
-                    self.addToList(v,self.__innerVolumes2)
+                    self.add_to_list(v,self.__innerVolumes2)
                 elif v.category2 == 'border':
-                    self.addToList(v,self.__borderVolumes2)
+                    self.add_to_list(v,self.__borderVolumes2)
                 else:
                     _log.error('Unknown category2 {} of {}'.format(v.category2,v))
 
@@ -1855,7 +1855,7 @@ class Complex3D(Complex):
         '''
 
         '''
-        self.printHeadline('NODES',cc.printRed)
+        self.print_headline('NODES',cc.printRed)
         headlineNodes = ['Node','3D dual','2D dual','1D dual','0D dual']
         tableContentNodes = [headlineNodes,]
         for n in self.nodes:
@@ -1864,7 +1864,7 @@ class Complex3D(Complex):
         tableNodes.printTable()
 
 
-        self.printHeadline('EDGES',cc.printBlue)
+        self.print_headline('EDGES',cc.printBlue)
         headlineEdges = ['Edge','3D dual','2D dual','1D dual']
         tableContentEdges = [headlineEdges,]
         for e in self.edges:
@@ -1873,7 +1873,7 @@ class Complex3D(Complex):
         tableEdges.printTable()
 
 
-        self.printHeadline('FACES',cc.printGreen)
+        self.print_headline('FACES',cc.printGreen)
         headlineFaces = ['Face','3D dual','2D dual']
         tableContentFaces = [headlineFaces,]
         for f in self.faces:
@@ -1881,7 +1881,7 @@ class Complex3D(Complex):
         tableFaces = Table(tableContentFaces)
         tableFaces.printTable()
 
-        self.printHeadline('VOLUMES',cc.printMagenta)
+        self.print_headline('VOLUMES',cc.printMagenta)
         headlineFaces = ['Volume','3D dual']
         tableContentFaces = [headlineFaces,]
         for v in self.volumes:

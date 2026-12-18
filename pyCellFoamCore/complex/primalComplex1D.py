@@ -67,7 +67,7 @@ class PrimalComplex1D(Complex1D):
 #    Set Up
 #-------------------------------------------------------------------------
 
-    def setUp(self):
+    def set_up(self):
         '''
         Setting up the primal 1D complex with the following steps:
 
@@ -79,11 +79,11 @@ class PrimalComplex1D(Complex1D):
         self.logger.info('Called "Set Up" in PrimalComplex1D class')
         self.__categorize()
         self.sort()
-        self.renumberList(self.innerNodes)
-        self.renumberList(self.borderNodes)
-        self.renumberList(self.additionalBorderNodes)
-        self.renumberList(self.innerEdges)
-        self.renumberList(self.borderEdges)
+        self.renumber_list(self.innerNodes)
+        self.renumber_list(self.borderNodes)
+        self.renumber_list(self.additionalBorderNodes)
+        self.renumber_list(self.innerEdges)
+        self.renumber_list(self.borderEdges)
 
 #-------------------------------------------------------------------------
 #    Categorize

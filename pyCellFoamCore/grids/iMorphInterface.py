@@ -153,9 +153,9 @@ class IMorphInterface(PrimalComplex3D):
 #    Set up
 #-------------------------------------------------------------------------
 
-    def setUp(self):
+    def set_up(self):
 
-        super().setUp()
+        super().set_up()
 
 
 

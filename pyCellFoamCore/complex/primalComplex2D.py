@@ -78,7 +78,7 @@ class PrimalComplex2D(Complex2D):
 
 
 
-    def setUp(self):
+    def set_up(self):
         '''
         Setting up the primal 2D complex with the following steps:
 
@@ -100,7 +100,7 @@ class PrimalComplex2D(Complex2D):
         self.__categorizeDual()
         self.sortDual()
         self.__changedNumbering = True
-        super().setUp()
+        super().set_up()
 
 
 
@@ -108,7 +108,7 @@ class PrimalComplex2D(Complex2D):
 #    SETTER AND GETTER
 #==============================================================================
 
-    def __getUseCategory(self): return self.__useCategory
+    def __get_use_category(self): return self.__useCategory
     def __setUseCategory(self,u):
         if u in [1,2]:
             self.__changedNumbering = True
@@ -124,7 +124,7 @@ class PrimalComplex2D(Complex2D):
                     c.useCategory = u
         else:
             _log.error('Cannot set useCategory of to {} - It must be either 1 or 2'.format(u))
-    useCategory = property(__getUseCategory,__setUseCategory)
+    useCategory = property(__get_use_category,__setUseCategory)
     '''
 
     '''
@@ -378,27 +378,27 @@ class PrimalComplex2D(Complex2D):
         '''
 
         '''
-        self.renumberList(self.geometricNodes)
+        self.renumber_list(self.geometricNodes)
         if self.useCategory == 1:
-            self.renumberList(self.innerNodes1)
-            self.renumberList(self.borderNodes1)
-            self.renumberList(self.additionalBorderNodes1)
-            self.renumberList(self.innerEdges1)
-            self.renumberList(self.borderEdges1)
-            self.renumberList(self.additionalBorderEdges1)
-            self.renumberList(self.innerFaces1)
-            self.renumberList(self.borderFaces1)
+            self.renumber_list(self.innerNodes1)
+            self.renumber_list(self.borderNodes1)
+            self.renumber_list(self.additionalBorderNodes1)
+            self.renumber_list(self.innerEdges1)
+            self.renumber_list(self.borderEdges1)
+            self.renumber_list(self.additionalBorderEdges1)
+            self.renumber_list(self.innerFaces1)
+            self.renumber_list(self.borderFaces1)
             self.__changedNumbering = False
 
         elif self.useCategory == 2:
-            self.renumberList(self.innerNodes2)
-            self.renumberList(self.borderNodes2)
-            self.renumberList(self.additionalBorderNodes2)
-            self.renumberList(self.innerEdges2)
-            self.renumberList(self.borderEdges2)
-            self.renumberList(self.additionalBorderEdges2)
-            self.renumberList(self.innerFaces2)
-            self.renumberList(self.borderFaces2)
+            self.renumber_list(self.innerNodes2)
+            self.renumber_list(self.borderNodes2)
+            self.renumber_list(self.additionalBorderNodes2)
+            self.renumber_list(self.innerEdges2)
+            self.renumber_list(self.borderEdges2)
+            self.renumber_list(self.additionalBorderEdges2)
+            self.renumber_list(self.innerFaces2)
+            self.renumber_list(self.borderFaces2)
             self.__changedNumbering = False
 
         else:

@@ -132,7 +132,7 @@ class PrimalComplex3D(Complex3D):
 
     '''
 
-    def __getUseCategory(self): return self.__useCategory
+    def __get_use_category(self): return self.__useCategory
     def __setUseCategory(self,u):
         if u in [1,2]:
             self.__useCategory = u
@@ -146,7 +146,7 @@ class PrimalComplex3D(Complex3D):
                 self.__dualComplex.updateComplex3D()
         else:
             _log.error('Cannot set useCategory of to {} - It must be either 1 or 2'.format(u))
-    useCategory = property(__getUseCategory,__setUseCategory)
+    useCategory = property(__get_use_category,__setUseCategory)
     '''
 
 
@@ -174,7 +174,7 @@ class PrimalComplex3D(Complex3D):
 
 
 
-    def setUp(self):
+    def set_up(self):
         '''
 
         '''
@@ -186,7 +186,7 @@ class PrimalComplex3D(Complex3D):
         self.__split_edges()
         self.sortPrimal()
         self.sortDual()
-        super().setUp()
+        super().set_up()
 
 
 
@@ -210,38 +210,38 @@ class PrimalComplex3D(Complex3D):
 
 
         if self.useCategory == 1:
-            self.renumberList(self.innerNodes1)
-            self.renumberList(self.borderNodes1)
-            self.renumberList(self.additionalBorderNodes1)
-            self.renumberList(self.innerEdges1)
-            self.renumberList(self.borderEdges1)
-            self.renumberList(self.additionalBorderEdges1)
-            self.renumberList(self.innerFaces1)
-            self.renumberList(self.borderFaces1)
-            self.renumberList(self.additionalBorderFaces1)
-            self.renumberList(self.innerVolumes1)
-            self.renumberList(self.borderVolumes1)
+            self.renumber_list(self.innerNodes1)
+            self.renumber_list(self.borderNodes1)
+            self.renumber_list(self.additionalBorderNodes1)
+            self.renumber_list(self.innerEdges1)
+            self.renumber_list(self.borderEdges1)
+            self.renumber_list(self.additionalBorderEdges1)
+            self.renumber_list(self.innerFaces1)
+            self.renumber_list(self.borderFaces1)
+            self.renumber_list(self.additionalBorderFaces1)
+            self.renumber_list(self.innerVolumes1)
+            self.renumber_list(self.borderVolumes1)
         elif self.useCategory == 2:
-            self.renumberList(self.innerNodes2)
-            self.renumberList(self.borderNodes2)
-            self.renumberList(self.additionalBorderNodes2)
-            self.renumberList(self.innerEdges2)
-            self.renumberList(self.borderEdges2)
-            self.renumberList(self.additionalBorderEdges2)
-            self.renumberList(self.innerFaces2)
-            self.renumberList(self.borderFaces2)
-            self.renumberList(self.additionalBorderFaces2)
-            self.renumberList(self.innerVolumes2)
-            self.renumberList(self.borderVolumes2)
+            self.renumber_list(self.innerNodes2)
+            self.renumber_list(self.borderNodes2)
+            self.renumber_list(self.additionalBorderNodes2)
+            self.renumber_list(self.innerEdges2)
+            self.renumber_list(self.borderEdges2)
+            self.renumber_list(self.additionalBorderEdges2)
+            self.renumber_list(self.innerFaces2)
+            self.renumber_list(self.borderFaces2)
+            self.renumber_list(self.additionalBorderFaces2)
+            self.renumber_list(self.innerVolumes2)
+            self.renumber_list(self.borderVolumes2)
         else:
             _log.error('Unknown useCategory {}'.format(self.useCategory))
 
-        self.renumberList(self.geometricNodes)
-        self.renumberList(self.geometricEdges)
+        self.renumber_list(self.geometricNodes)
+        self.renumber_list(self.geometricEdges)
 
         if self.dualComplex:
-            self.renumberList(self.dualComplex.geometricNodes)
-            self.renumberList(self.dualComplex.geometricEdges)
+            self.renumber_list(self.dualComplex.geometricNodes)
+            self.renumber_list(self.dualComplex.geometricEdges)
 
 #        if self.__dualComplex:
 #            self.__dualComplex.reOrderAll()

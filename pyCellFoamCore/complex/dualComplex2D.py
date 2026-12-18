@@ -78,7 +78,7 @@ class DualComplex2D(Complex2D):
     '''
 
 
-    def __getUseCategory(self):
+    def __get_use_category(self):
         if self.primalComplex:
             return self.primalComplex.useCategory
         else:
@@ -89,7 +89,7 @@ class DualComplex2D(Complex2D):
             self.primalComplex.useCategory = u
         else:
             _log.error('Cannot set useCategory: no primalComplex defined')
-    useCategory = property(__getUseCategory,__setUseCategory)
+    useCategory = property(__get_use_category,__setUseCategory)
     '''
 
     '''
@@ -116,7 +116,7 @@ class DualComplex2D(Complex2D):
 #-------------------------------------------------------------------------
 #    Method 1
 #-------------------------------------------------------------------------
-    def setUp(self):
+    def set_up(self):
         '''
 
         '''
@@ -124,8 +124,8 @@ class DualComplex2D(Complex2D):
         self.__construct()
         self.sortPrimal()
         self.sortDual()
-        self.renumberList(self.geometricNodes)
-        super().setUp()
+        self.renumber_list(self.geometricNodes)
+        super().set_up()
 
 
 
@@ -209,14 +209,14 @@ class DualComplex2D(Complex2D):
             cc.printBlue()
             cc.printBlue('Using category 1')
             cc.printBlue('-'*15)
-        checks.append(self.checkIncidenceMatrixEqual(self.incidenceMatrix2ii,-self.__primalComplex.incidenceMatrix1ii,'d̂2ii','-d1ii',doPrints))
-        checks.append(self.checkIncidenceMatrixEqual(self.incidenceMatrix2ib,-self.__primalComplex.incidenceMatrix1bi,'d̂2ib','-d1bi',doPrints))
-        checks.append(self.checkIncidenceMatrixEqual(self.incidenceMatrix2bi,-self.__primalComplex.incidenceMatrix1ib,'d̂2bi','-d1ib',doPrints))
-        checks.append(self.checkIncidenceMatrixEqual(self.incidenceMatrix2bb,-self.__primalComplex.incidenceMatrix1bb,'d̂2bb','-d1bb',doPrints))
-        checks.append(self.checkIncidenceMatrixEqual(self.incidenceMatrix1ii,self.__primalComplex.incidenceMatrix2ii,'d̂1ii','d2ii',doPrints))
-        checks.append(self.checkIncidenceMatrixEqual(self.incidenceMatrix1ib,self.__primalComplex.incidenceMatrix2bi,'d̂1ib','d2bi',doPrints))
-        checks.append(self.checkIncidenceMatrixEqual(self.incidenceMatrix1bi,self.__primalComplex.incidenceMatrix2ib,'d̂1bi','d2ib',doPrints))
-        checks.append(self.checkIncidenceMatrixEqual(self.incidenceMatrix1bb,self.__primalComplex.incidenceMatrix2bb,'d̂1bb','d2bb',doPrints))
+        checks.append(self.check_incidence_matrix_equal(self.incidenceMatrix2ii,-self.__primalComplex.incidenceMatrix1ii,'d̂2ii','-d1ii',doPrints))
+        checks.append(self.check_incidence_matrix_equal(self.incidenceMatrix2ib,-self.__primalComplex.incidenceMatrix1bi,'d̂2ib','-d1bi',doPrints))
+        checks.append(self.check_incidence_matrix_equal(self.incidenceMatrix2bi,-self.__primalComplex.incidenceMatrix1ib,'d̂2bi','-d1ib',doPrints))
+        checks.append(self.check_incidence_matrix_equal(self.incidenceMatrix2bb,-self.__primalComplex.incidenceMatrix1bb,'d̂2bb','-d1bb',doPrints))
+        checks.append(self.check_incidence_matrix_equal(self.incidenceMatrix1ii,self.__primalComplex.incidenceMatrix2ii,'d̂1ii','d2ii',doPrints))
+        checks.append(self.check_incidence_matrix_equal(self.incidenceMatrix1ib,self.__primalComplex.incidenceMatrix2bi,'d̂1ib','d2bi',doPrints))
+        checks.append(self.check_incidence_matrix_equal(self.incidenceMatrix1bi,self.__primalComplex.incidenceMatrix2ib,'d̂1bi','d2ib',doPrints))
+        checks.append(self.check_incidence_matrix_equal(self.incidenceMatrix1bb,self.__primalComplex.incidenceMatrix2bb,'d̂1bb','d2bb',doPrints))
 
 #        checks.append(self.checkIncidenceMatrixZero(self.incidenceMatrix1bb,'d̂1bb',doPrints))
 #        checks.append(self.checkIncidenceMatrixZero(self.__primalComplex.incidenceMatrix1bb,'d1bb',doPrints))
@@ -228,13 +228,13 @@ class DualComplex2D(Complex2D):
             cc.printBlue('-'*15)
 
         self.useCategory = 2
-        checks.append(self.checkIncidenceMatrixEqual(self.incidenceMatrix2ii,-self.__primalComplex.incidenceMatrix1ii,'d̂2ii','-d1ii',doPrints))
-        checks.append(self.checkIncidenceMatrixEqual(self.incidenceMatrix2ib,-self.__primalComplex.incidenceMatrix1bi,'d̂2ib','-d1bi',doPrints))
-        checks.append(self.checkIncidenceMatrixEqual(self.incidenceMatrix2bi,-self.__primalComplex.incidenceMatrix1ib,'d̂2bi','-d1ib',doPrints))
-        checks.append(self.checkIncidenceMatrixEqual(self.incidenceMatrix2bb,-self.__primalComplex.incidenceMatrix1bb,'d̂2bb','-d1bb',doPrints))
-        checks.append(self.checkIncidenceMatrixEqual(self.incidenceMatrix1ii,self.__primalComplex.incidenceMatrix2ii,'d̂1ii','d2ii',doPrints))
-        checks.append(self.checkIncidenceMatrixEqual(self.incidenceMatrix1ib,self.__primalComplex.incidenceMatrix2bi,'d̂1ib','d2bi',doPrints))
-        checks.append(self.checkIncidenceMatrixEqual(self.incidenceMatrix1bi,self.__primalComplex.incidenceMatrix2ib,'d̂1bi','d2ib',doPrints))
+        checks.append(self.check_incidence_matrix_equal(self.incidenceMatrix2ii,-self.__primalComplex.incidenceMatrix1ii,'d̂2ii','-d1ii',doPrints))
+        checks.append(self.check_incidence_matrix_equal(self.incidenceMatrix2ib,-self.__primalComplex.incidenceMatrix1bi,'d̂2ib','-d1bi',doPrints))
+        checks.append(self.check_incidence_matrix_equal(self.incidenceMatrix2bi,-self.__primalComplex.incidenceMatrix1ib,'d̂2bi','-d1ib',doPrints))
+        checks.append(self.check_incidence_matrix_equal(self.incidenceMatrix2bb,-self.__primalComplex.incidenceMatrix1bb,'d̂2bb','-d1bb',doPrints))
+        checks.append(self.check_incidence_matrix_equal(self.incidenceMatrix1ii,self.__primalComplex.incidenceMatrix2ii,'d̂1ii','d2ii',doPrints))
+        checks.append(self.check_incidence_matrix_equal(self.incidenceMatrix1ib,self.__primalComplex.incidenceMatrix2bi,'d̂1ib','d2bi',doPrints))
+        checks.append(self.check_incidence_matrix_equal(self.incidenceMatrix1bi,self.__primalComplex.incidenceMatrix2ib,'d̂1bi','d2ib',doPrints))
 
 
 

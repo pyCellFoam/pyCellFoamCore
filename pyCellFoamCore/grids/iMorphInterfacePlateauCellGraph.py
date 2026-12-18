@@ -163,7 +163,7 @@ class IMorphInterfacePlateauCellGraph(IMorphInterface):
 #    Set Up
 #-------------------------------------------------------------------------
 
-    def setUp(self):
+    def set_up(self):
         '''
 
         '''
@@ -202,7 +202,7 @@ class IMorphInterfacePlateauCellGraph(IMorphInterface):
         error = True
 
         if not error:
-            super().setUp()
+            super().set_up()
 
 
 #-------------------------------------------------------------------------

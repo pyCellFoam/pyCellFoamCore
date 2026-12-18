@@ -158,7 +158,7 @@ class Grid1DEquidistant(PrimalComplex1D):
 #-------------------------------------------------------------------------
 #    Set Up
 #-------------------------------------------------------------------------
-    def setUp(self):
+    def set_up(self):
         '''
 
         '''
@@ -181,7 +181,7 @@ class Grid1DEquidistant(PrimalComplex1D):
 
         self.nodes = nodes
         self.edges = edges
-        super().setUp()
+        super().set_up()
 
 
 

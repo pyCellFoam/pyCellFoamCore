@@ -94,7 +94,7 @@ class DualComplex1D(Complex1D):
 #==============================================================================
 
 
-    def setUp(self):
+    def set_up(self):
         '''
 
         '''
@@ -141,11 +141,11 @@ class DualComplex1D(Complex1D):
 
         '''
         checks = []
-        checks.append(self.checkIncidenceMatrixEqual(self.incidenceMatrix1ii,-self.__primalComplex.incidenceMatrix1ii,'d̂1ii','-d1ii',doPrints))
-        checks.append(self.checkIncidenceMatrixEqual(self.incidenceMatrix1ib,-self.__primalComplex.incidenceMatrix1bi,'d̂1ib','-d1bi',doPrints))
-        checks.append(self.checkIncidenceMatrixEqual(self.incidenceMatrix1bi,-self.__primalComplex.incidenceMatrix1ib,'d̂1bi','-d1ib',doPrints))
-        checks.append(self.checkIncidenceMatrixZero(self.incidenceMatrix1bb,'d̂1bb',doPrints))
-        checks.append(self.checkIncidenceMatrixZero(self.__primalComplex.incidenceMatrix1bb,'d1bb',doPrints))
+        checks.append(self.check_incidence_matrix_equal(self.incidenceMatrix1ii,-self.__primalComplex.incidenceMatrix1ii,'d̂1ii','-d1ii',doPrints))
+        checks.append(self.check_incidence_matrix_equal(self.incidenceMatrix1ib,-self.__primalComplex.incidenceMatrix1bi,'d̂1ib','-d1bi',doPrints))
+        checks.append(self.check_incidence_matrix_equal(self.incidenceMatrix1bi,-self.__primalComplex.incidenceMatrix1ib,'d̂1bi','-d1ib',doPrints))
+        checks.append(self.check_incidence_matrix_zero(self.incidenceMatrix1bb,'d̂1bb',doPrints))
+        checks.append(self.check_incidence_matrix_zero(self.__primalComplex.incidenceMatrix1bb,'d1bb',doPrints))
 
         if doPrints:
             if all(checks):

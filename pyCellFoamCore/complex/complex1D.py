@@ -265,7 +265,7 @@ class Complex1D(Complex):
 
     def __getIncidenceMatrix1ii(self):
         if self.__changedIncidenceMatrix1ii:
-            self.__incidenceMatrix1ii = self.calcIncidence1(self.innerNodes,self.innerEdges)
+            self.__incidenceMatrix1ii = self.calc_incidence_1(self.innerNodes,self.innerEdges)
             self.__changedIncidenceMatrix1ii = False
         return self.__incidenceMatrix1ii
     incidenceMatrix1ii = property(__getIncidenceMatrix1ii)
@@ -277,7 +277,7 @@ class Complex1D(Complex):
 
     def __getIncidenceMatrix1ib(self):
         if self.__changedIncidenceMatrix1ib:
-            self.__incidenceMatrix1ib = self.calcIncidence1(self.innerNodes,self.borderEdges)
+            self.__incidenceMatrix1ib = self.calc_incidence_1(self.innerNodes,self.borderEdges)
             self.__changedIncidenceMatrix1ib = False
         return self.__incidenceMatrix1ib
     incidenceMatrix1ib = property(__getIncidenceMatrix1ib)
@@ -289,7 +289,7 @@ class Complex1D(Complex):
 
     def __getIncidenceMatrix1bi(self):
         if self.__changedIncidenceMatrix1bi:
-            self.__incidenceMatrix1bi = self.calcIncidence1(self.borderNodes,self.innerEdges)
+            self.__incidenceMatrix1bi = self.calc_incidence_1(self.borderNodes,self.innerEdges)
             self.__changedIncidenceMatrix1bi = False
         return self.__incidenceMatrix1bi
     incidenceMatrix1bi = property(__getIncidenceMatrix1bi)
@@ -301,7 +301,7 @@ class Complex1D(Complex):
 
     def __getIncidenceMatrix1bb(self):
         if self.__changedIncidenceMatrix1bb:
-            self.__incidenceMatrix1bb = self.calcIncidence1(self.borderNodes,self.borderEdges)
+            self.__incidenceMatrix1bb = self.calc_incidence_1(self.borderNodes,self.borderEdges)
             self.__changedIncidenceMatrix1bb = False
         return self.__incidenceMatrix1bb
     incidenceMatrix1bb = property(__getIncidenceMatrix1bb)
@@ -312,7 +312,7 @@ class Complex1D(Complex):
 
     def __getIncidenceMatrix1Bi(self):#
         if self.__changedIncidenceMatrix1Bi:
-            self.__incidenceMatrix1Bi = self.calcIncidence1(self.additionalBorderNodes,self.innerEdges)
+            self.__incidenceMatrix1Bi = self.calc_incidence_1(self.additionalBorderNodes,self.innerEdges)
             self.__changedIncidenceMatrix1Bi = False
         return self.__incidenceMatrix1Bi
     incidenceMatrix1Bi = property(__getIncidenceMatrix1Bi)
@@ -323,7 +323,7 @@ class Complex1D(Complex):
 
     def __getIncidenceMatrix1Bb(self):
         if self.__changedIncidenceMatrix1Bb:
-            self.__incidenceMatrix1Bb = self.calcIncidence1(self.additionalBorderNodes,self.borderEdges)
+            self.__incidenceMatrix1Bb = self.calc_incidence_1(self.additionalBorderNodes,self.borderEdges)
             self.__changedIncidenceMatrix1Bb = False
         return self.__incidenceMatrix1Bb
     incidenceMatrix1Bb = property(__getIncidenceMatrix1Bb)
@@ -368,7 +368,7 @@ class Complex1D(Complex):
 #    Set Up
 #-------------------------------------------------------------------------
 
-    def setUp(self):
+    def set_up(self):
         '''
 
         '''
@@ -387,19 +387,19 @@ class Complex1D(Complex):
         '''
         for n in self.nodes:
             if n.category == 'inner':
-                self.addToList(n,self.innerNodes)
+                self.add_to_list(n,self.innerNodes)
             elif n.category == 'border':
-                self.addToList(n,self.borderNodes)
+                self.add_to_list(n,self.borderNodes)
             elif n.category == 'additionalBorder':
-                self.addToList(n,self.additionalBorderNodes)
+                self.add_to_list(n,self.additionalBorderNodes)
             else:
                 self.logger.error('Unknown category of {}'.format(n))
 
         for e in self.edges:
             if e.category == 'inner':
-                self.addToList(e,self.innerEdges)
+                self.add_to_list(e,self.innerEdges)
             elif e.category == 'border':
-                self.addToList(e,self.borderEdges)
+                self.add_to_list(e,self.borderEdges)
             else:
                 self.logger.error('Unknown category of {}'.format(e))
 
@@ -413,8 +413,8 @@ class Complex1D(Complex):
 
         '''
         self.logger.info('Calculating limits')
-        self.__xMax = self.myMax([n.xCoordinate for n in self.nodes])
-        self.__xMin = self.myMin([n.xCoordinate for n in self.nodes])
+        self.__xMax = self.my_max([n.xCoordinate for n in self.nodes])
+        self.__xMin = self.my_min([n.xCoordinate for n in self.nodes])
         self.__xLim = [self.__xMin,self.__xMax]
         self.__changedLimits = False
 
@@ -466,7 +466,7 @@ class Complex1D(Complex):
         '''
 
         '''
-        self.printHeadline('NODES',cc.printRed)
+        self.print_headline('NODES',cc.printRed)
         headlineNodes = ['Node','1D dual','0D dual']
         tableContentNodes = [headlineNodes,]
         for n in self.nodes:
@@ -475,7 +475,7 @@ class Complex1D(Complex):
         tableNodes.printTable()
 
 
-        self.printHeadline('EDGES',cc.printBlue)
+        self.print_headline('EDGES',cc.printBlue)
         headlineEdges = ['Edge','1D dual']
         tableContentEdges = [headlineEdges,]
         for e in self.edges:
