@@ -132,7 +132,7 @@ from pyCellFoamCore.k_cells.face.reversedFace import ReversedFace
 # -------------------------------------------------------------------
 import pyCellFoamCore.tools.alphaNum as an
 import pyCellFoamCore.tools.tumcolor as tc
-import pyCellFoamCore.tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 import pyCellFoamCore.tools.colorConsole as cc
 from pyCellFoamCore.tools.logging_formatter import set_logging_format
 
@@ -959,7 +959,7 @@ class Face(BaseFace, Cell):
         Create all plots needed for the documentation.
 
         '''
-        import tools.placeFigures as pf
+        import pyCellFoamCore.tools.place_figures as pf
 
         (figs, axes) = pf.getFigures(numTotal=6)
         axNum = -1

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-#==============================================================================
+# #############################################################################
 # COMPLEX 1D
-#==============================================================================
+# #############################################################################
 # Author:         Tobias Scheuermann
 # Institution:    Chair of Automatic Control
 #                 Department of Mechanical Engineering
@@ -10,54 +10,61 @@
 # Created on:     Wed Jul 17 09:51:59 2019
 
 
-'''
+"""
+Base Class for 1D cell complexes.
 
-'''
+"""
 
-#==============================================================================
+# =============================================================================
 #    IMPORTS
-#==============================================================================
+# =============================================================================
 
-#-------------------------------------------------------------------------
-#    Change to Main Directory
-#-------------------------------------------------------------------------
-import os
-if __name__ == '__main__':
-    os.chdir('../')
-
-
-
-#-------------------------------------------------------------------------
+# ------------------------------------------------------------------------
 #    Standard Libraries
-#-------------------------------------------------------------------------
-import numpy as np
+# ------------------------------------------------------------------------
+import logging
 
+# ------------------------------------------------------------------------
+#    Third-Party Libraries
+# ------------------------------------------------------------------------
 
-#-------------------------------------------------------------------------
+# ------------------------------------------------------------------------
 #    Local Libraries
-#-------------------------------------------------------------------------
+# ------------------------------------------------------------------------
 
+#    k-Cells
+# -------------------------------------------------------------------
+from pyCellFoamCore.complex.complex import Complex
+from pyCellFoamCore.k_cells.node.node import Node
+from pyCellFoamCore.k_cells.edge.edge import Edge
 
-#    kCells
-#--------------------------------------------------------------------
-from k_cells import Node,Edge
+#    Complex
+# -------------------------------------------------------------------
 
-#    Complex & Grids
-#--------------------------------------------------------------------
-from complex.complex import Complex
+#    Grids
+# -------------------------------------------------------------------
+
+#    Bounding Box
+# -------------------------------------------------------------------
 
 #    Tools
-#--------------------------------------------------------------------
+# -------------------------------------------------------------------
+from pyCellFoamCore.tools.logging_formatter import set_logging_format
+import pyCellFoamCore.tools.place_figures as pf
+from pyCellFoamCore.tools.myVTK import MyVTK
+from pyCellFoamCore.tools.tikZPicture.tikZPicture2D import TikZPicture2D
 
-from tools.tikZPicture.tikZPicture2D import TikZPicture2D
-from tools.printTable import Table
-import tools.colorConsole as cc
+# =============================================================================
+#    LOGGING
+# =============================================================================
+
+_log = logging.getLogger(__name__)
+_log.setLevel(logging.INFO)
 
 
-
-#==============================================================================
-#    CLASS DEFINITION
-#==============================================================================
+# =============================================================================
+#    CLASS TEMPLATE
+# =============================================================================
 
 class Complex1D(Complex):
     '''
@@ -67,30 +74,36 @@ class Complex1D(Complex):
 
     '''
 
-#==============================================================================
-#    SLOTS
-#==============================================================================
-    __slots__ = ('__nodes',
-                 '__edges',
-                 '__innerNodes',
-                 '__borderNodes',
-                 '__additionalBorderNodes',
-                 '__innerEdges',
-                 '__borderEdges',
-                 '__xLim','__xMin','__xMax',
-                 '__changedLimits',
-                 '__changedLimits',
-                 '__incidenceMatrix1ii','__changedIncidenceMatrix1ii',
-                 '__incidenceMatrix1ib','__changedIncidenceMatrix1ib',
-                 '__incidenceMatrix1bi','__changedIncidenceMatrix1bi',
-                 '__incidenceMatrix1bb','__changedIncidenceMatrix1bb',
-                 '__incidenceMatrix1Bi','__changedIncidenceMatrix1Bi',
-                 '__incidenceMatrix1Bb','__changedIncidenceMatrix1Bb')
+    # ------------------------------------------------------------------------
+    #    Slots
+    # ------------------------------------------------------------------------
+    __slots__ = (
+        '__nodes',
+        '__edges',
+        '__innerNodes',
+        '__borderNodes',
+        '__additionalBorderNodes',
+        '__innerEdges',
+        '__borderEdges',
+        '__xLim', '__xMin', '__xMax',
+        '__changedLimits',
+        '__changedLimits',
+        '__incidenceMatrix1ii', '__changedIncidenceMatrix1ii',
+        '__incidenceMatrix1ib', '__changedIncidenceMatrix1ib',
+        '__incidenceMatrix1bi', '__changedIncidenceMatrix1bi',
+        '__incidenceMatrix1bb', '__changedIncidenceMatrix1bb',
+        '__incidenceMatrix1Bi', '__changedIncidenceMatrix1Bi',
+        '__incidenceMatrix1Bb', '__changedIncidenceMatrix1Bb',
+    )
+    # ------------------------------------------------------------------------
+    #    Initialization
+    # ------------------------------------------------------------------------
 
-#==============================================================================
-#    INITIALIZATION
-#==============================================================================
-    def __init__(self,nodes=None,edges=None,loggerName = __name__):
+    def __init__(
+        self,
+        nodes: list[Node] | None = None,
+        edges: list[Edge] | None = None,
+    ):
         '''
         :param Node nodes: List of all nodes
         :param Edge edges: List of all edges
@@ -116,7 +129,7 @@ class Complex1D(Complex):
         self.__xMin = None
         self.__xMax = None
         self.__changedLimits = True
-        super().__init__(loggerName)
+        super().__init__()
 
 
 
@@ -124,13 +137,14 @@ class Complex1D(Complex):
 
 
 
-#==============================================================================
-#    SETTER AND GETTER
-#==============================================================================
 
-#-------------------------------------------------------------------------
-#    Limits
-#-------------------------------------------------------------------------
+    # ------------------------------------------------------------------------
+    #    Properties
+    # ------------------------------------------------------------------------
+
+
+    # Limits
+    # --------------------------------------------------------------------
 
     def __getXLim(self):
         if self.__changedLimits:
@@ -176,9 +190,9 @@ class Complex1D(Complex):
 
 
 
-#-------------------------------------------------------------------------
-#    Nodes
-#-------------------------------------------------------------------------
+
+    # Nodes
+    # --------------------------------------------------------------------
 
     def __getNodes(self): return self.__nodes
     def __setNodes(self,nodes):
@@ -219,9 +233,9 @@ class Complex1D(Complex):
     '''
 
 
-#-------------------------------------------------------------------------
-#    Edges
-#-------------------------------------------------------------------------
+
+    # Edges
+    # --------------------------------------------------------------------
 
     def __getEdges(self): return self.__edges
     def __setEdges(self,edges):
@@ -258,9 +272,9 @@ class Complex1D(Complex):
     '''
 
 
-#-------------------------------------------------------------------------
-#    Incidence matrices 1
-#-------------------------------------------------------------------------
+
+    # Incidence matrices 1
+    # --------------------------------------------------------------------
 
 
     def __getIncidenceMatrix1ii(self):
@@ -355,32 +369,25 @@ class Complex1D(Complex):
     '''
 
 
+    # ------------------------------------------------------------------------
+    #    Methods
+    # ------------------------------------------------------------------------
 
-
-
-
-
-
-#==============================================================================
-#    METHODS
-#==============================================================================
-#-------------------------------------------------------------------------
-#    Set Up
-#-------------------------------------------------------------------------
+    # Set Up
+    # --------------------------------------------------------------------
 
     def set_up(self):
         '''
 
         '''
-        self.logger.info('Called "Set Up" in Complex1D class')
+        _log.info('Called "Set Up" in Complex1D class')
 
 
 
 
 
-#-------------------------------------------------------------------------
-#    Sort
-#-------------------------------------------------------------------------
+    # Sort
+    # --------------------------------------------------------------------
     def sort(self):
         '''
 
@@ -460,6 +467,19 @@ class Complex1D(Complex):
         return tikZPicture
 
 #-------------------------------------------------------------------------
+#    Plot VTK
+#-------------------------------------------------------------------------
+    def plotComplexVTK(self,myVTK):
+        '''
+
+        '''
+        for n in self.nodes:
+            n.plotNodeVtk(myVTK)
+
+        for e in self.edges:
+            e.plotEdgeVtk(myVTK)
+
+#-------------------------------------------------------------------------
 #    Printing dualities
 #-------------------------------------------------------------------------
     def printDualities(self):
@@ -487,83 +507,112 @@ class Complex1D(Complex):
 
 
 
-#==============================================================================
-#    TEST FUNCTIONS
-#==============================================================================
-if __name__ == '__main__':
+# =============================================================================
+#    TESTING
+# =============================================================================
+if __name__ == "__main__":
 
-    from tools import MyLogging
-    import tools.placeFigures as pf
+    set_logging_format(logging.INFO)
 
-    with MyLogging('Complex1D',debug=False):
+    # --------------------------------------------------------------------
+    #    Create sample data
+    # --------------------------------------------------------------------
 
+    n0 = Node(0, 0, 0)
+    n1 = Node(1, 0, 0)
+    n2 = Node(1.5, 0, 0)
+    nodes = [n0, n1, n2]
 
-        cc.printBlue('Prepare plots')
+    e0 = Edge(n0, n1)
+    e1 = Edge(n1, n2)
+    edges = [e0, e1]
 
+    c = Complex1D(nodes, edges)
 
-        cc.printBlue('Create some nodes')
-        n0 = Node(0,0,0)
-        n1 = Node(1,0,0)
-        n2 = Node(1.5,0,0)
-        nodes = [n0,n1,n2]
+    # --------------------------------------------------------------------
+    #    Plotting
+    # --------------------------------------------------------------------
 
+    # Choose plotting method. Possible choices: pyplot, VTK, TikZ, plotly, None
+    PLOTTING_METHOD = "TikZ"
 
-        cc.printBlue('Create some edges')
-        e0 = Edge(n0,n1)
-        e1 = Edge(n1,n2)
-        edges = [e0,e1]
-
-
-        cc.printBlue('Combine them to a complex')
-        c = Complex1D(nodes,edges)
-
-
-
-
-
-
-#-------------------------------------------------------------------------
-#    Plotting
-#-------------------------------------------------------------------------
-
-        # Choose plotting method. Possible choices: pyplot, VTK, TikZ, animation, None
-        plottingMethod = 'pyplot'
-
-
-#    Disabled
-#---------------------------------------------------------------------
-        if plottingMethod is None or plottingMethod == 'None':
-            cc.printBlue('Plotting disabled')
-
-#    Pyplot
-#---------------------------------------------------------------------
-        elif plottingMethod == 'pyplot':
-            cc.printBlue('Plot using pyplot')
-            (figs,axes) = pf.getFigures(numTotal=4)
+    match PLOTTING_METHOD:
+        case "pyplot":
+            _log.info("Plotting with pyplot selected.")
+            (figs, axes) = pf.getFigures(numTotal=1)
             c.plotComplex(axes[0])
+            figs[0].show()
 
-#    VTK
-#---------------------------------------------------------------------
-        elif plottingMethod == 'VTK' :
-            cc.printBlue('Plot using VTK')
-            cc.printRed('Not implemented')
+        case "VTK":
+            _log.info("Plotting with VTK selected.")
+            myVTK = MyVTK()
+            c.plotComplexVTK(myVTK)
+            myVTK.start()
 
-#    TikZ
-#---------------------------------------------------------------------
-        elif plottingMethod == 'TikZ' :
-            cc.printBlue('Plot using TikZ')
+        case "TikZ":
+            _log.info("Plotting with TikZ selected.")
             pic = c.plotComplexTikZ()
             pic.scale = 3
-            file = False
+            file = True
             pic.writeLaTeXFile('latex','complex1D',compileFile=file,openFile=file)
 
-#    Animation
-#---------------------------------------------------------------------
-        elif plottingMethod == 'animation':
-            cc.printBlue('Creating animation')
-            cc.printRed('Not implemented')
+        case "plotly":
+            _log.info("Plotting with plotly selected.")
+            _log.warning("Not implemented yet.")
 
-#    Unknown
-#---------------------------------------------------------------------
-        else:
-            cc.printRed('Unknown plotting method {}'.format(plottingMethod))
+        case "None":
+            _log.info("No plotting selected.")
+
+        case _:
+            _log.error(
+                "Unknown plotting '%s' method selected.",
+                PLOTTING_METHOD,
+            )
+
+
+
+# #-------------------------------------------------------------------------
+# #    Plotting
+# #-------------------------------------------------------------------------
+
+#         # Choose plotting method. Possible choices: pyplot, VTK, TikZ, animation, None
+#         plottingMethod = 'pyplot'
+
+
+# #    Disabled
+# #---------------------------------------------------------------------
+#         if plottingMethod is None or plottingMethod == 'None':
+#             cc.printBlue('Plotting disabled')
+
+# #    Pyplot
+# #---------------------------------------------------------------------
+#         elif plottingMethod == 'pyplot':
+#             cc.printBlue('Plot using pyplot')
+#             (figs,axes) = pf.getFigures(numTotal=4)
+#             c.plotComplex(axes[0])
+
+# #    VTK
+# #---------------------------------------------------------------------
+#         elif plottingMethod == 'VTK' :
+#             cc.printBlue('Plot using VTK')
+#             cc.printRed('Not implemented')
+
+# #    TikZ
+# #---------------------------------------------------------------------
+#         elif plottingMethod == 'TikZ' :
+#             cc.printBlue('Plot using TikZ')
+#             pic = c.plotComplexTikZ()
+#             pic.scale = 3
+#             file = False
+#             pic.writeLaTeXFile('latex','complex1D',compileFile=file,openFile=file)
+
+# #    Animation
+# #---------------------------------------------------------------------
+#         elif plottingMethod == 'animation':
+#             cc.printBlue('Creating animation')
+#             cc.printRed('Not implemented')
+
+# #    Unknown
+# #---------------------------------------------------------------------
+#         else:
+#             cc.printRed('Unknown plotting method {}'.format(plottingMethod))

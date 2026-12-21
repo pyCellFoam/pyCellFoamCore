@@ -290,7 +290,7 @@ class SimpleEdge(BaseSimpleEdge, SimpleCell):
 
 
 if __name__ == '__main__':
-    import pyCellFoamCore.tools.placeFigures as pf
+    import pyCellFoamCore.tools.place_figures as pf
     set_logging_format(logging.DEBUG)
 
     # Create some figures on second screen

@@ -12,7 +12,7 @@
 import logging
 
 from tools.logging_formatter import set_logging_format
-import tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 import tools.tumcolor as tc
 
 from k_cells.node.node import Node

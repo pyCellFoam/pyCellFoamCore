@@ -49,7 +49,7 @@ from grids.iMorphInterface import IMorphInterface
 #    Tools
 #--------------------------------------------------------------------
 import tools.colorConsole as cc
-import tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 from tools import MyLogging
 #import tools.tumcolor as tc
 from boundingBox import BoundingBox

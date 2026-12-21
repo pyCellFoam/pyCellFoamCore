@@ -88,25 +88,30 @@ class BaseSimpleCell(SuperBaseCell):
 
     '''
 
-
-
     def __get_tikz_label_position(self):
-        if self.__tikz_label_position is None and self.__belongs_to:
-            return self.__belongs_to.tikz_label_position
-        else:
-            return self.__tikz_label_position
+        if self.belongs_to:
+            return self.belongs_to.tikz_label_position
+        return None
+    tikz_label_position = property(__get_tikz_label_position)
 
-    def __set_tikz_label_position(self, t):
-        if t in ['left', 'right', 'above', 'below',
-                 'below right', 'below left', 'above right', 'above left']:
-            self.__tikz_label_position = t
-        else:
-            _log.error('Unknown position for TikZ label %s', t)
 
-    tikz_label_position = property(
-        __get_tikz_label_position,
-        __set_tikz_label_position,
-    )
+    # def __get_tikz_label_position(self):
+    #     if self.__tikz_label_position is None and self.__belongs_to:
+    #         return self.__belongs_to.tikz_label_position
+    #     else:
+    #         return self.__tikz_label_position
+
+    # def __set_tikz_label_position(self, t):
+    #     if t in ['left', 'right', 'above', 'below',
+    #              'below right', 'below left', 'above right', 'above left']:
+    #         self.__tikz_label_position = t
+    #     else:
+    #         _log.error('Unknown position for TikZ label %s', t)
+
+    # tikz_label_position = property(
+    #     __get_tikz_label_position,
+    #     __set_tikz_label_position,
+    # )
 
     def __get_label(self):
         if self.belongs_to:

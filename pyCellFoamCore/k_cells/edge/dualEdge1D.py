@@ -66,7 +66,7 @@ from pyCellFoamCore.k_cells.edge.edge import Edge
 #    Tools
 # -------------------------------------------------------------------
 import pyCellFoamCore.tools.colorConsole as cc
-import pyCellFoamCore.tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 from pyCellFoamCore.tools.myLogging import MyLogging
 import pyCellFoamCore.tools.tumcolor as tc
 
@@ -217,7 +217,7 @@ class DualEdge1D(Edge, DualCell):
     def plotDoc(cls):
         from k_cells.node import DualNode1D
         from k_cells.edge import Edge
-        import tools.placeFigures as pf
+        import pyCellFoamCore.tools.place_figures as pf
 
         n0 = Node(0, 0, 0)
         n1 = Node(1, 0, 0)

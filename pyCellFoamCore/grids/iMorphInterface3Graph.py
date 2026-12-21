@@ -69,7 +69,7 @@ from k_cells import Node, Edge
 #    Tools
 #--------------------------------------------------------------------
 import tools.colorConsole as cc
-import tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 from tools import MyLogging
 
 

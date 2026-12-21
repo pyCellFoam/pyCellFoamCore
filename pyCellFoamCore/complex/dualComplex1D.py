@@ -43,7 +43,7 @@ from complex.primalComplex1D import PrimalComplex1D
 #    Tools
 #--------------------------------------------------------------------
 import tools.colorConsole as cc
-import tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 from tools import MyLogging
 
 
@@ -161,7 +161,7 @@ class DualComplex1D(Complex1D):
 if __name__ == '__main__':
     from tools import MyLogging
 
-    import tools.placeFigures as pf
+    import pyCellFoamCore.tools.place_figures as pf
     import tools.tumcolor as tc
 
 

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-# =============================================================================
+# #############################################################################
 # PLACE FIGURES
-# =============================================================================
+# #############################################################################
 # Author:         Tobias Scheuermann
 # Institution:    Chair of Automatic Control
 #                 Department of Mechanical Engineering
@@ -28,8 +28,11 @@ Installation
 # ------------------------------------------------------------------------
 #    Standard Libraries
 # ------------------------------------------------------------------------
-import sys
+
+import logging
 import math
+import sys
+
 
 # ------------------------------------------------------------------------
 #    Third-Party Libraries
@@ -44,18 +47,34 @@ import numpy as np
 
 #    Tools
 # --------------------------------------------------------------------
-import pyCellFoamCore.tools.colorConsole as cc
+from pyCellFoamCore.tools.logging_formatter import set_logging_format
 
 # =============================================================================
-#    GET FIGURES
+#    LOGGING
 # =============================================================================
 
-def getFigures(numFigHorizontal=0, numFigVertical=0,
-               numTotal=6, aspect3D=True):
+_log = logging.getLogger(__name__)
+_log.setLevel(logging.INFO)
+
+_log2 = logging.getLogger("font_manager")
+_log2.setLevel(logging.WARNING)
+
+
+
+# =============================================================================
+#    FUNCTION: GET FIGURES
+# =============================================================================
+
+def getFigures(
+    numFigHorizontal: int = 0,
+    numFigVertical: int = 0,
+    numTotal: int = 6,
+    aspect3D: bool = True,
+) -> tuple[list[plt.Figure], list[plt.Axes]]:
     try:
         plt.switch_backend("Qt5Agg")
     except Exception as e:
-        cc.printRed('place Figures: Could not set Qt5Agg backend. ' +
+        _log.error('place Figures: Could not set Qt5Agg backend. ' +
                     'Is the Qt5 package installed? ' +
                     '(Message: {})'.format(e))
         return (None, None)
@@ -63,8 +82,8 @@ def getFigures(numFigHorizontal=0, numFigVertical=0,
     try:
         __IPYTHON__
     except NameError:
-        cc.printRed('place Figures: Not running in IPython environment. ')
-        return (None, None)
+        _log.error('place Figures: Not running in IPython environment. ')
+        raise RuntimeError('place Figures: Not running in IPython environment. ')
 
 
     try:
@@ -75,23 +94,23 @@ def getFigures(numFigHorizontal=0, numFigVertical=0,
             pyplotPortrait = localConfig.pyplotPortrait
         except Exception as e:
             pyplotPortrait = False
-            cc.printRed('Portrait mode not defined. ' +
+            _log.warning('Portrait mode not defined. ' +
                         'Using standard landscape mode. ' +
                         '(Message: {})'.format(e))
     except Exception as e:
         pyplotPortrait = False
         pyplotWindowSize = (1920, 1080)
         pyplotTopLeftCorner = (0, 0)
-        cc.printRed('place Figures: No local configuration file found, ' +
+        _log.warning('place Figures: No local configuration file found, ' +
                     'using standard. ' +
                     '(Message: {})'.format(e))
 
     if numTotal > 0:
-        cc.printYellow('Portrait mode: {}'.format(pyplotPortrait))
+        _log.info('Portrait mode: {}'.format(pyplotPortrait))
         if pyplotPortrait:
             numFigHorizontal = math.floor(math.sqrt(numTotal))
             numFigVertical = math.ceil(numTotal/numFigHorizontal)
-            cc.printYellow('Portraid mode activated')
+            _log.info('Portrait mode activated')
         else:
             numFigVertical = math.floor(math.sqrt(numTotal))
             numFigHorizontal = math.ceil(numTotal/numFigVertical)
@@ -138,7 +157,7 @@ def getFigures(numFigHorizontal=0, numFigVertical=0,
 
 
 # =============================================================================
-#    SET AXES EQUAL
+#    FUNCTION SET AXES EQUAL
 # =============================================================================
 
 
@@ -309,6 +328,7 @@ def closeFigures():
 
 if __name__ == '__main__':
 
+    set_logging_format(logging.DEBUG)
     if True:
         (figs, axes) = getFigures()
         x = [0, 0, 0, 0, 1, 1, 1, 1]

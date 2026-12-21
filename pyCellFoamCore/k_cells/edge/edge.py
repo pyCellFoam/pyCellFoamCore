@@ -414,7 +414,7 @@ class Edge(BaseEdge, Cell):
 
         '''
 
-        import tools.placeFigures as pf
+        import pyCellFoamCore.tools.place_figures as pf
         (figs, ax) = pf.getFigures(numTotal=1)
         n101 = Node(0, 0, 0, num=0)
         n102 = Node(1, 1, 1, num=1)

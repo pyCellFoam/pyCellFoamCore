@@ -210,7 +210,7 @@ if __name__ == '__main__':
 
         elif plottingMethod == 'pyplot':
             cc.printBlue('Plot using pyplot')
-            import tools.placeFigures as pf
+            import pyCellFoamCore.tools.place_figures as pf
             (figs,axes) = pf.getFigures()
             corner.plotBoundingBoxCorner(axes[0])
             corner2.plotBoundingBoxCorner(axes[0],showLabel=True)

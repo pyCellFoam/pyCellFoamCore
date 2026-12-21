@@ -50,7 +50,7 @@ from simulations.simulation import Simulation
 #    Tools
 #--------------------------------------------------------------------
 import tools.colorConsole as cc
-import tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 from tools import MyLogging
 
 
@@ -61,9 +61,9 @@ from tools import MyLogging
 class Sim3DTemp2PhaseUT(Simulation):
     '''
     This is the explanation of this class.
-    
+
     '''
-    
+
 #==============================================================================
 #    SLOTS
 #==============================================================================
@@ -74,49 +74,49 @@ class Sim3DTemp2PhaseUT(Simulation):
 #==============================================================================
     def __init__(self,doPrints=True):
         '''
-        This is the explanation of the __init__ method. 
-        
+        This is the explanation of the __init__ method.
+
         All parameters should be listed:
-        
+
         :param int a: Some Number
         :param str b: Some String
-        
+
         '''
         self.doPrints = doPrints
-        
+
         super().__init__()
-        
-        
+
+
         # Primal complex
-        
+
         if self.doPrints:
             cc.printBlue('Creating primal complex')
         self.primalComplex = Grid3DKelvin(0)
-        
-        
-        
-        
+
+
+
+
         # Dual complex
-        
+
         if self.doPrints:
             cc.printBlue('Creating dual complex')
-            
+
         self.dualComplex = DualComplex3D(self.primalComplex)
-        
-        
-        
+
+
+
         # Finalize
-        
+
         self.primalComplex.useCategory = 2
-        
+
         if self.doPrints:
             cc.printBlue('Finished initialization')
-        
-        
-        
-        
-        
-    
+
+
+
+
+
+
 #==============================================================================
 #    SETTER AND GETTER
 #==============================================================================
@@ -126,11 +126,11 @@ class Sim3DTemp2PhaseUT(Simulation):
 
 
 
-    
+
 #==============================================================================
 #    METHODS
 #==============================================================================
-    
+
 #-------------------------------------------------------------------------
 #    Method 1
 #-------------------------------------------------------------------------
@@ -139,80 +139,77 @@ class Sim3DTemp2PhaseUT(Simulation):
 
 #-------------------------------------------------------------------------
 #    Plot for Documentation
-#-------------------------------------------------------------------------         
+#-------------------------------------------------------------------------
     @classmethod
-    def plotDoc(cls):    
+    def plotDoc(cls):
         cc.printRed('Not implemented')
-    
+
 #==============================================================================
 #    TEST FUNCTIONS
 #==============================================================================
 if __name__ == '__main__':
-    
+
     with MyLogging('Sim3DTemp2PhaseUT'):
 
 #-------------------------------------------------------------------------
 #    Create some examples
 #-------------------------------------------------------------------------
-        
-        
+
+
         sim = Sim3DTemp2PhaseUT()
-        
+
         sim.simulate()
-        
+
         print(sim.timeVector)
 
 
 #-------------------------------------------------------------------------
 #    Plotting
-#-------------------------------------------------------------------------    
-    
+#-------------------------------------------------------------------------
+
         # Choose plotting method. Possible choices: pyplot, VTK, TikZ, animation, doc, None
-        plottingMethod = 'pyplot'   
-        
-        
+        plottingMethod = 'pyplot'
+
+
 #    Disabled
-#--------------------------------------------------------------------- 
+#---------------------------------------------------------------------
         if plottingMethod is None or plottingMethod == 'None':
             cc.printBlue('Plotting disabled')
-        
+
 #    Pyplot
-#---------------------------------------------------------------------         
+#---------------------------------------------------------------------
         elif plottingMethod == 'pyplot':
             cc.printBlue('Plot using pyplot')
             (figs,axes) = pf.getFigures()
-            
+
             sim.primalComplex.plotComplex(axes[0],showLabel=False)
             sim.dualComplex.plotComplex(axes[1],showLabel=False)
 
 #    VTK
-#--------------------------------------------------------------------- 
+#---------------------------------------------------------------------
         elif plottingMethod == 'VTK' :
             cc.printBlue('Plot using VTK')
             cc.printRed('Not implemented')
 
 #    TikZ
-#--------------------------------------------------------------------- 
+#---------------------------------------------------------------------
         elif plottingMethod == 'TikZ' :
-            cc.printBlue('Plot using TikZ')            
+            cc.printBlue('Plot using TikZ')
             cc.printRed('Not implemented')
-            
+
 #    Animation
-#--------------------------------------------------------------------- 
+#---------------------------------------------------------------------
         elif plottingMethod == 'animation':
             cc.printBlue('Creating animation')
             cc.printRed('Not implemented')
-            
+
 #    Documentation
-#--------------------------------------------------------------------- 
+#---------------------------------------------------------------------
         elif plottingMethod == 'doc':
             cc.printBlue('Creating plots for documentation')
             test.plotDoc()
-            
-#    Unknown
-#---------------------------------------------------------------------             
-        else:
-            cc.printRed('Unknown plotting method {}'.format(plottingMethod))        
-        
-    
 
+#    Unknown
+#---------------------------------------------------------------------
+        else:
+            cc.printRed('Unknown plotting method {}'.format(plottingMethod))

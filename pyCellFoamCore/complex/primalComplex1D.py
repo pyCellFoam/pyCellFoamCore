@@ -124,7 +124,7 @@ class PrimalComplex1D(Complex1D):
 if __name__ == '__main__':
     from tools import MyLogging
     import tools.colorConsole as cc
-    import tools.placeFigures as pf
+    import pyCellFoamCore.tools.place_figures as pf
 
 
     with MyLogging('PrimalComplex1D',debug=False):

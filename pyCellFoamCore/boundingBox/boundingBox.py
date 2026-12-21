@@ -47,7 +47,7 @@ from pyCellFoamCore.boundingBox.boundingBoxSide import BoundingBoxSide
 #    Tools
 #--------------------------------------------------------------------
 import pyCellFoamCore.tools.colorConsole as cc
-import pyCellFoamCore.tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 # from tools.myVTK import MyVTK
 import pyCellFoamCore.tools.tumcolor as tc
 from pyCellFoamCore.tools.logging_formatter import set_logging_format

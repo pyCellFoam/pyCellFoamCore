@@ -85,7 +85,7 @@ from pyCellFoamCore.k_cells.face.face import Face
 # -------------------------------------------------------------------
 import pyCellFoamCore.tools.colorConsole as cc
 import pyCellFoamCore.tools.tumcolor as tc
-import pyCellFoamCore.tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 from pyCellFoamCore.tools.logging_formatter import set_logging_format
 
 
@@ -255,7 +255,7 @@ class DualNode2D(Node, DualCell):
 
         '''
         import tools.tumcolor as tc
-        import tools.placeFigures as pf
+        import pyCellFoamCore.tools.place_figures as pf
 
         from k_cells.edge import Edge
         from k_cells.face import Face

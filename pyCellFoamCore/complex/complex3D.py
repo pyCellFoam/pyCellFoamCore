@@ -75,7 +75,7 @@ from pyCellFoamCore.complex.complex import Complex
 
 #    Tools
 #--------------------------------------------------------------------
-import pyCellFoamCore.tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 import pyCellFoamCore.tools.colorConsole as cc
 import pyCellFoamCore.tools.myVTK as myv
 import pyCellFoamCore.tools.tumcolor as tc

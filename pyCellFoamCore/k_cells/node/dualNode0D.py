@@ -45,7 +45,7 @@ from pyCellFoamCore.k_cells.cell.dual_cell import DualCell
 
 #    Tools
 # -------------------------------------------------------------------
-import pyCellFoamCore.tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 import pyCellFoamCore.tools.colorConsole as cc
 from pyCellFoamCore.tools import set_logging_format
 

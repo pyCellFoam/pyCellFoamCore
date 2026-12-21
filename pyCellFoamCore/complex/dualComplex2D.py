@@ -258,7 +258,7 @@ class DualComplex2D(Complex2D):
 #    TEST FUNCTIONS
 #==============================================================================
 if __name__ == '__main__':
-    import pyCellFoamCore.tools.placeFigures as pf
+    import pyCellFoamCore.tools.place_figures as pf
 
     from pyCellFoamCore.tools.myLogging import MyLogging
 

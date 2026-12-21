@@ -260,7 +260,7 @@ import numpy as np
 import tools.colorConsole as cc
 import tools.tumcolor as tc
 
-import tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 from tools import MyLogging
 import matplotlib.pyplot as plt
 from complex import PrimalComplex3D,DualComplex3D,Complex3D

@@ -10,7 +10,7 @@
 # Created on:     Wed Jul 15 15:55:06 2020
 
 '''
-This is the explanation of the whole module and will be printed at the very 
+This is the explanation of the whole module and will be printed at the very
 beginning
 
 Use - signs to declare a headline
@@ -69,7 +69,7 @@ if __name__ == '__main__':
 #    Tools
 #--------------------------------------------------------------------
 import tools.colorConsole as cc
-import tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 from tools import MyLogging
 
 
@@ -80,9 +80,9 @@ from tools import MyLogging
 class Name:
     '''
     This is the explanation of this class.
-    
+
     '''
-    
+
 #==============================================================================
 #    SLOTS
 #==============================================================================
@@ -94,19 +94,19 @@ class Name:
 #==============================================================================
     def __init__(self,a=0,b=''):
         '''
-        This is the explanation of the __init__ method. 
-        
+        This is the explanation of the __init__ method.
+
         All parameters should be listed:
-        
+
         :param int a: Some Number
         :param str b: Some String
-        
+
         '''
         self.__a = a
         self.__b = b
-        
-        
-    
+
+
+
 #==============================================================================
 #    SETTER AND GETTER
 #==============================================================================
@@ -114,11 +114,11 @@ class Name:
     def __setA(self,a): self.__a = a
     a = property(__getA,__setA)
 
-    
+
 #==============================================================================
 #    METHODS
 #==============================================================================
-    
+
 #-------------------------------------------------------------------------
 #    Method 1
 #-------------------------------------------------------------------------
@@ -126,10 +126,10 @@ class Name:
         '''
         Load nodes from the file which consists of the list of nodes and the
         connectivity table.
-        
+
         '''
-            
-        
+
+
         if False:
             myPrintDebug = self.logger.debug
             myPrintInfo = self.logger.info
@@ -140,16 +140,16 @@ class Name:
             myPrintDebug = cc.printGreen
             myPrintInfo = cc.printCyan
             myPrintWarning = cc.printYellow
-            myPrintError = cc.printRed           
-        
-        myPrintInfo('Loading edges')        
-        
+            myPrintError = cc.printRed
+
+        myPrintInfo('Loading edges')
+
         nodes = []
-            
+
         with open(self.filepath) as fh:
             read = False
             for l in fh.readlines():
-                
+
                 if self.stopLineNode is not None:
                     if l.startswith(self.stopLineNode):
                         read = False
@@ -159,24 +159,24 @@ class Name:
                     nodes.append(Node(int(data[1])*self.__scaling,int(data[2])*self.__scaling,int(data[3])*self.__scaling,num=int(data[0])))
 #                else:
 #                    cc.printRed(l.rstrip())
-                    
+
                 if self.startLineNode is not None:
                     if l.startswith(self.startLineNode):
                         read = True
-                        
-            
-                
+
+
+
             for (i,n) in enumerate(nodes):
                 if n.num != i:
                     self.logger.error('Nodes are not numbered consistently: {} should have number {}'.format(n,i))
-                
-                
+
+
             for n1 in nodes:
                 for n2 in nodes[n1.num:]:
                     if not n1 == n2:
                         if np.linalg.norm(n1.coordinates-n2.coordinates)<1e-4:
                             myPrintInfo('Found duplicate nodes {} and {}'.format(n1,n2))
-                            
+
                             if n2.num in self.__duplicateNodeNumbers:
                                 if n1.num in self.__duplicateNodeNumbers:
                                     if self.__duplicateNodeNumbers[n1.num] == self.__duplicateNodeNumbers[n2.num]:
@@ -188,21 +188,21 @@ class Name:
                             else:
                                 self.__duplicateNodeNumbers[n2.num] = n1.num
                                 myPrintWarning('Added duplicate node. Current list: {}'.format(self.__duplicateNodeNumbers))
-                                
-                                
+
+
         self.nodes = nodes
-                                
-                                
-                
-            
-            
-            
+
+
+
+
+
+
     def __loadEdgesConnectivity(self):
         '''
         Load edges from the file which consists of the list of nodes and the
         connectivity table.
-        
-        '''        
+
+        '''
         if True:
             myPrintDebug = self.logger.debug
             myPrintInfo = self.logger.info
@@ -213,14 +213,14 @@ class Name:
             myPrintDebug = cc.printGreen
             myPrintInfo = cc.printCyan
             myPrintWarning = cc.printYellow
-            myPrintError = cc.printRed  
-            
-            
+            myPrintError = cc.printRed
+
+
         edges = []
         with open(self.filepath) as fh:
             read = False
             for l in fh.readlines():
-                
+
                 if self.stopLineEdge is not None:
                     if l.startswith(self.stopLineEdge):
                         read = False
@@ -250,90 +250,87 @@ class Name:
                                 myPrintDebug('Added edge {} between {} and {}'.format(newEdge,newEdge.startNode,newEdge.endNode))
 #                else:
 #                    cc.printRed(l.rstrip())
-                    
+
                 if self.startLineEdge is not None:
                     if l.startswith(self.startLineEdge):
                         read = True
                         myPrintInfo('Start reading edges')
-                        
-                        
+
+
             self.edges = edges
-        
+
 
 #-------------------------------------------------------------------------
 #    Plot for Documentation
-#-------------------------------------------------------------------------         
+#-------------------------------------------------------------------------
     @classmethod
-    def plotDoc(cls):    
+    def plotDoc(cls):
         cc.printRed('Not implemented')
-    
+
 #==============================================================================
 #    TEST FUNCTIONS
 #==============================================================================
 if __name__ == '__main__':
-    
+
     with MyLogging('Template'):
 
 #-------------------------------------------------------------------------
 #    Create some examples
 #-------------------------------------------------------------------------
-        
-        
+
+
         test = Name()
         test.a = 5
         print('I am a template for object oriented python modules')
         print(test.method2(4,'abc'))
-    
+
 
 
 #-------------------------------------------------------------------------
 #    Plotting
-#-------------------------------------------------------------------------    
-    
+#-------------------------------------------------------------------------
+
         # Choose plotting method. Possible choices: pyplot, VTK, TikZ, animation, doc, None
-        plottingMethod = 'None'   
-        
-        
+        plottingMethod = 'None'
+
+
 #    Disabled
-#--------------------------------------------------------------------- 
+#---------------------------------------------------------------------
         if plottingMethod is None or plottingMethod == 'None':
             cc.printBlue('Plotting disabled')
-        
+
 #    Pyplot
-#---------------------------------------------------------------------         
+#---------------------------------------------------------------------
         elif plottingMethod == 'pyplot':
             cc.printBlue('Plot using pyplot')
             (figs,axes) = pf.getFigures()
             cc.printRed('Not implemented')
 
 #    VTK
-#--------------------------------------------------------------------- 
+#---------------------------------------------------------------------
         elif plottingMethod == 'VTK' :
             cc.printBlue('Plot using VTK')
             cc.printRed('Not implemented')
 
 #    TikZ
-#--------------------------------------------------------------------- 
+#---------------------------------------------------------------------
         elif plottingMethod == 'TikZ' :
-            cc.printBlue('Plot using TikZ')            
+            cc.printBlue('Plot using TikZ')
             cc.printRed('Not implemented')
-            
+
 #    Animation
-#--------------------------------------------------------------------- 
+#---------------------------------------------------------------------
         elif plottingMethod == 'animation':
             cc.printBlue('Creating animation')
             cc.printRed('Not implemented')
-            
+
 #    Documentation
-#--------------------------------------------------------------------- 
+#---------------------------------------------------------------------
         elif plottingMethod == 'doc':
             cc.printBlue('Creating plots for documentation')
             test.plotDoc()
-            
-#    Unknown
-#---------------------------------------------------------------------             
-        else:
-            cc.printRed('Unknown plotting method {}'.format(plottingMethod))        
-        
-    
 
+#    Unknown
+#---------------------------------------------------------------------
+        else:
+            cc.printRed('Unknown plotting method {}'.format(plottingMethod))

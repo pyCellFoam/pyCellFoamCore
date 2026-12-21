@@ -27,7 +27,7 @@ from pyCellFoamCore.k_cells.volume.volume import Volume
 from pyCellFoamCore.complex.primalComplex3D import PrimalComplex3D
 from pyCellFoamCore.complex.dualComplex3D import DualComplex3D
 from pyCellFoamCore.tools.logging_formatter import set_logging_format
-import pyCellFoamCore.tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 import numpy as np
 import pyCellFoamCore.tools.colorConsole as cc
 import pyCellFoamCore.tools.tumcolor as tc

@@ -55,7 +55,7 @@ from pyCellFoamCore.k_cells.edge.edge import Edge
 #    Tools
 # -------------------------------------------------------------------
 from pyCellFoamCore.tools.logging_formatter import set_logging_format
-import pyCellFoamCore.tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 
 # =============================================================================
 #    LOGGING

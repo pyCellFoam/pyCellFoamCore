@@ -24,7 +24,7 @@ from k_cells import Face
 from k_cells import Volume
 from tools import MyLogging
 from complex import PrimalComplex3D, DualComplex3D
-import tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 import tools.colorConsole as cc
 from complex import Complex3D
 #import matplotlib.pyplot as plt

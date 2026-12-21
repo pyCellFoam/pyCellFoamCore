@@ -45,7 +45,7 @@ from pyCellFoamCore.complex.primalComplex3D import PrimalComplex3D
 #    Tools
 #--------------------------------------------------------------------
 import pyCellFoamCore.tools.colorConsole as cc
-import pyCellFoamCore.tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 import pyCellFoamCore.tools.tumcolor as tc
 #from tools import MyVTK
 

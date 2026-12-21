@@ -48,7 +48,7 @@ from pyCellFoamCore.grids.iMorphInterface import IMorphInterface
 #    Tools
 #--------------------------------------------------------------------
 import pyCellFoamCore.tools.colorConsole as cc
-import pyCellFoamCore.tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 
 
 #==============================================================================

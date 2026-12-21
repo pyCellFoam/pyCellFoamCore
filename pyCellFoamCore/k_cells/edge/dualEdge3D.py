@@ -73,7 +73,7 @@ from pyCellFoamCore.k_cells.volume.volume import Volume
 # -------------------------------------------------------------------
 import pyCellFoamCore.tools.colorConsole as cc
 
-import pyCellFoamCore.tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 from pyCellFoamCore.tools.logging_formatter import set_logging_format
 
 

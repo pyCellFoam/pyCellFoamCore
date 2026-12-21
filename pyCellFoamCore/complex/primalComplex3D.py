@@ -53,7 +53,7 @@ from pyCellFoamCore.complex.complex3D import Complex3D
 #    Tools
 # -------------------------------------------------------------------
 import pyCellFoamCore.tools.colorConsole as cc
-import pyCellFoamCore.tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 # import pyCellFoamCore.tools.tumcolor as tc
 from pyCellFoamCore.tools.logging_formatter import set_logging_format
 from pyCellFoamCore.tools.myVTK import MyVTK

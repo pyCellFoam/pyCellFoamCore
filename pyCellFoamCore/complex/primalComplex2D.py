@@ -410,7 +410,7 @@ class PrimalComplex2D(Complex2D):
 #    TEST FUNCTIONS
 #==============================================================================
 if __name__ == '__main__':
-    import tools.placeFigures as pf
+    import pyCellFoamCore.tools.place_figures as pf
 
     from tools.myLogging import MyLogging
 

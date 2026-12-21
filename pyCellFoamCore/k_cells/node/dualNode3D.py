@@ -430,7 +430,7 @@ class DualNode3D(Node, DualCell):
         from k_cells.edge import Edge
         from k_cells.face import Face
         from k_cells.volume import Volume
-        import tools.placeFigures as pf
+        import pyCellFoamCore.tools.place_figures as pf
         import tools.tumcolor as tc
 # .....................................................................---
 #    Inner volume

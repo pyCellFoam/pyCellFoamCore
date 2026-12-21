@@ -62,7 +62,7 @@ from complex.dualComplex1D import DualComplex1D
 #    Tools
 #--------------------------------------------------------------------
 import tools.colorConsole as cc
-import tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 from tools import MyLogging
 
 

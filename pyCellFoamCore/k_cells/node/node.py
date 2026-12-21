@@ -44,7 +44,7 @@ from pyCellFoamCore.k_cells.cell.base_cell import BaseCellPlotly
 # --------------------------------------------------------------------
 import pyCellFoamCore.tools.tumcolor as tc
 import pyCellFoamCore.tools.colorConsole as cc
-import pyCellFoamCore.tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 from pyCellFoamCore.tools import set_logging_format
 from pyCellFoamCore.tools.tikZPicture.tikZPicture3D import TikZPicture3D
 from pyCellFoamCore.tools.myVTK import MyVTK

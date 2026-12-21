@@ -51,7 +51,7 @@ from pyCellFoamCore.k_cells.volume.volume import Volume
 # -------------------------------------------------------------------
 
 from pyCellFoamCore.tools.logging_formatter import set_logging_format
-import pyCellFoamCore.tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 import pyCellFoamCore.tools.tumcolor as tc
 
 # =============================================================================

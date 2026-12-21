@@ -431,7 +431,7 @@ if __name__ == '__main__':
             back.plotBoundingBoxSideVtk(myVtk,scale=0.1,color=tc.TUMLightBlue().rgb01,showNormalVec=True)
             myVtk.start()
         else:
-            import tools.placeFigures as pf
+            import pyCellFoamCore.tools.place_figures as pf
             (figs,axes) = pf.getFigures()
             back.plotBoundingBoxSide(axes[0],showNormalVec=True)
 

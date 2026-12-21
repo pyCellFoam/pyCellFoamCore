@@ -64,7 +64,7 @@ from pyCellFoamCore.complex.primalComplex3D import PrimalComplex3D
 #    Tools
 # -------------------------------------------------------------------
 from pyCellFoamCore.tools.logging_formatter import set_logging_format
-import pyCellFoamCore.tools.placeFigures as pf
+import pyCellFoamCore.tools.place_figures as pf
 import pyCellFoamCore.tools.colorConsole as cc
 from pyCellFoamCore.tools.tikZPicture.tikZPerspective import TikZPerspective
 import pyCellFoamCore.tools.tumcolor as tc
