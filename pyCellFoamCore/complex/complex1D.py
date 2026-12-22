@@ -35,8 +35,8 @@ import logging
 #    k-Cells
 # -------------------------------------------------------------------
 from pyCellFoamCore.complex.complex import Complex
-from pyCellFoamCore.k_cells.node.node import Node
-from pyCellFoamCore.k_cells.edge.edge import Edge
+from pyCellFoamCore import Node
+from pyCellFoamCore import Edge
 
 #    Complex
 # -------------------------------------------------------------------
@@ -534,7 +534,7 @@ if __name__ == "__main__":
     # --------------------------------------------------------------------
 
     # Choose plotting method. Possible choices: pyplot, VTK, TikZ, plotly, None
-    PLOTTING_METHOD = "TikZ"
+    PLOTTING_METHOD = "plotly"
 
     match PLOTTING_METHOD:
         case "pyplot":
