@@ -27,6 +27,7 @@ import logging
 # ------------------------------------------------------------------------
 #    Third-Party Libraries
 # ------------------------------------------------------------------------
+import plotly.io as pio
 
 # ------------------------------------------------------------------------
 #    Local Libraries
@@ -37,6 +38,8 @@ import logging
 from pyCellFoamCore.complex.complex import Complex
 from pyCellFoamCore import Node
 from pyCellFoamCore import Edge
+from pyCellFoamCore.k_cells.node.node import NodePlotly
+from pyCellFoamCore.k_cells.edge.edge import EdgePlotly
 
 #    Complex
 # -------------------------------------------------------------------
@@ -479,6 +482,20 @@ class Complex1D(Complex):
         for e in self.edges:
             e.plotEdgeVtk(myVTK)
 
+    # Plot Plotly
+    # --------------------------------------------------------------------
+    def plot_complex_plotly(self, fig=None, **kwargs):
+        """
+        Plot the 1D complex using Plotly.
+
+        """
+
+        plotly_nodes = NodePlotly(self.nodes)
+        fig = plotly_nodes.plot_nodes_plotly(fig, **kwargs)
+        plotly_edges = EdgePlotly(self.edges)
+        fig = plotly_edges.plot_edges_plotly(fig, **kwargs)
+        return fig
+
 #-------------------------------------------------------------------------
 #    Printing dualities
 #-------------------------------------------------------------------------
@@ -558,7 +575,17 @@ if __name__ == "__main__":
 
         case "plotly":
             _log.info("Plotting with plotly selected.")
-            _log.warning("Not implemented yet.")
+            fig = c.plot_complex_plotly(cone_size=0.1)
+            # fig.show()
+            # fig.show(include_mathjax="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js")
+            html = pio.to_html(
+                fig,
+                include_plotlyjs="cdn",
+                include_mathjax="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js",
+            )
+            html_file = 'complex1D.html'
+            with open(html_file, 'w') as f:
+                f.write(html)
 
         case "None":
             _log.info("No plotting selected.")

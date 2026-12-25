@@ -109,7 +109,7 @@ class BaseCellPlotly:
     def __init__(self):
         pass
 
-    def _create_plotly_figure(self, old_fig=None, show_axes=None):
+    def _create_plotly_figure(self, old_fig=None, show_axes=None, **_):
 
         if old_fig is None:
             plotly_figure = go.Figure()

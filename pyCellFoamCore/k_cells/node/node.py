@@ -757,7 +757,8 @@ class NodePlotly(BaseCellPlotly):
         colors = [node.color.html for node in self.nodes]
 
         # Convert LaTeX labels to Unicode
-        labels = [node.label_text.replace('$', '') for node in self.nodes]
+        # labels = [node.label_text.replace('$', '') for node in self.nodes]
+        labels = [node.label_text for node in self.nodes]
 
         # Add markers with text labels
         scatter = go.Scatter3d(
@@ -856,7 +857,9 @@ if __name__ == '__main__':
             _log.info("Plotting with plotly selected.")
             node_plotly = NodePlotly(random_nodes)
             plotly_fig = node_plotly.plot_nodes_plotly(show_label=False)
-            plotly_fig.show()
+            plotly_fig.show(config={
+                "mathjax": "https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"
+            })
 
         case "None":
             _log.info("No plotting selected.")
